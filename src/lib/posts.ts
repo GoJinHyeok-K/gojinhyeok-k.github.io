@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'posts'>;
 
-export const BLOG = '경력 말고 없는 개발자의 개인 프로젝트 일지';
+export const BLOG = '실무 경험밖에 없는 개발자의 개인 프로젝트 일지';
 
 // 연재 순서대로 정렬한 전체 글
 export const getPosts = async (): Promise<Post[]> =>

@@ -63,7 +63,7 @@ h1,h2,h3{letter-spacing:-.022em;font-weight:800;text-wrap:balance}
 body{font-size:16px}
 .wrap{padding-inline:20px}
 .brand{font-size:16px}.top nav{font-size:15px;gap:0}.top nav a{padding:10px 7px}
-.intro h1{font-size:31px}
+.intro h1{font-size:min(31px,8vw)}
 .cards{grid-template-columns:1fr}
 #posts .sec{margin-top:64px}.proj{margin-top:72px;padding:52px 0 60px}
 .foot .wrap{flex-direction:column;gap:14px}

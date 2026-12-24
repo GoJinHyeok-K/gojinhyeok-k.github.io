@@ -9,7 +9,10 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     order: z.number(),
+    // date 는 올린 날, period 는 글이 다루는 시기
     date: z.coerce.date(),
+    period: z.string(),
+    tags: z.array(z.string()),
     sub: z.array(z.string()),
     cover: z.string(),
     coverAlt: z.string(),

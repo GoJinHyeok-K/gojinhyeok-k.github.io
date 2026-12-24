@@ -2,6 +2,7 @@
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '@fontsource/nanum-gothic-coding/400.css';
 import '../styles/global.css';
+import { BLOG } from '../lib/posts';
 
 interface Props {
   title: string;
@@ -30,12 +31,46 @@ const image = new URL(og, Astro.site);
     <meta property="og:image" content={image} />
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // 저장한 화면 모드를 그리기 전에 적용. 저장소를 못 쓰는 브라우저는 시스템 설정을 따름
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
   </head>
   <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
     <header class="top">
-      <a href="/">경력 말고 없는 개발자의 개인 프로젝트 일지</a>
-      <a class="gh" href="https://github.com/GoJinHyeok-K">GitHub</a>
+      <div class="wrap">
+        <a class="brand" href="/">개인 프로젝트 일지</a>
+        <nav aria-label="메뉴">
+          <a href="/#posts">글</a>
+          <a href="/#projects">프로젝트</a>
+          <a href="https://github.com/GoJinHyeok-K">GitHub</a>
+          <button id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
+          </button>
+        </nav>
+      </div>
+      <slot name="progress" />
     </header>
     <slot />
+    <footer class="foot">
+      <div class="wrap">
+        <p><b>{BLOG}</b><br />직접 만들고, 틀리고, 고친 것을 적습니다.</p>
+        <p>글에 나오는 수익률은 모두 과거 데이터로 계산한 백테스트이며 투자 권유가 아닙니다.</p>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {}
+      });
+    </script>
   </body>
 </html>

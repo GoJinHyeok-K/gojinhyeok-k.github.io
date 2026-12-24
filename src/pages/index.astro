@@ -1,24 +1,77 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { BLOG, getPosts, readMinutes } from '../lib/posts';
 
-const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+const posts = await getPosts();
+const latest = posts[posts.length - 1];
+const rest = posts.slice(0, -1);
+const nb = (s: string) => s.replaceAll('Q-Engine', '<span class="nb">Q-Engine</span>');
+
+const projects = [
+  {
+    name: 'stock-ai',
+    state: '2026년 11월에 마침',
+    text: '주가 297만 행을 학습해 오를 종목을 고르는 시스템입니다. 수집, 예측, 로그인, 조회 API를 만들었고 코스피를 이기지 못했습니다.',
+    stack: ['Java', 'Spring Cloud Gateway', 'Go', 'Python', 'XGBoost', 'PostgreSQL', 'Redis', 'Docker'],
+    link: '/posts/03-stock-ai-retrospective/',
+    label: '결과와 실패 원인 읽기',
+  },
+  {
+    name: 'Q-Engine',
+    state: '만드는 중',
+    text: '투자 규칙을 먼저 채점하고, 통과한 것만 가상으로 돌려 보는 엔진입니다. 규칙 시험과 설계를 마치고 엔진 코드를 시작합니다.',
+    stack: ['Python', 'Go', 'Java', 'Spring', 'React', 'PostgreSQL'],
+    link: '/posts/04-q-engine/',
+    label: '설계 과정 읽기',
+  },
+];
 ---
-<Base title="경력 말고 없는 개발자의 개인 프로젝트 일지" description="주식 프로젝트를 시작한 계기부터 실패, 그리고 새로 만드는 Q-Engine까지 순서대로 적는 개발 일지입니다." og={posts[posts.length - 1].data.og}>
-  <div class="intro"><div>
-    <h1>경력 말고 없는 개발자의<br />개인 프로젝트 일지</h1>
-    <p>주식 프로젝트에서 틀린 것과 고친 것을 순서대로 적습니다.</p>
-  </div></div>
-  <main class="list">
-    {posts.map((p) => (
-      <a class="post" href={`/posts/${p.id}/`}>
-        <img src={p.data.og} alt="" width="1200" height="630" />
+<Base title={BLOG} description="주식 프로젝트를 시작한 계기부터 실패, 그리고 새로 만드는 Q-Engine까지 순서대로 적는 개발 일지입니다." og={latest.data.og}>
+  <main id="main">
+    <section class="intro wrap">
+      <h1>경력 말고 없는 개발자의<br />개인 프로젝트 일지</h1>
+      <p>Java와 Spring으로 일하던 개발자가 혼자 주식 프로젝트를 만들며 틀린 것과 고친 것을 적습니다. 잘된 숫자보다 왜 틀렸는지를 더 길게 씁니다.</p>
+    </section>
+
+    <section class="wrap" id="posts">
+      <a class="lead" href={`/posts/${latest.id}/`}>
+        <img src={latest.data.cover} alt="" width="1200" height="750" />
         <div>
-          <small>{p.data.order}편</small>
-          <h2>{p.data.title}</h2>
-          <p set:html={p.data.description.replace('Q-Engine', '<span class="nb">Q-Engine</span>')} />
+          <p class="meta"><b>최근 글</b><span>{latest.data.period}</span><span>{readMinutes(latest)}분 읽기</span></p>
+          <h2>{latest.data.title}</h2>
+          <p set:html={nb(latest.data.description)} />
+          <p class="tags">{latest.data.tags.map((t) => <span>{t}</span>)}</p>
         </div>
       </a>
-    ))}
+
+      <h2 class="sec">여기까지 온 과정</h2>
+      <div class="cards">
+        {rest.map((p) => (
+          <a class="post" href={`/posts/${p.id}/`}>
+            <img src={p.data.cover} alt="" width="1200" height="750" loading="lazy" />
+            <p class="meta"><b>{p.data.order}편</b><span>{p.data.period}</span><span>{readMinutes(p)}분 읽기</span></p>
+            <h3>{p.data.title}</h3>
+            <p set:html={nb(p.data.description)} />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="proj" id="projects">
+      <div class="wrap">
+        <h2 class="sec">프로젝트</h2>
+        <div class="projs">
+          {projects.map((p) => (
+            <article>
+              <h3 class="nb">{p.name}</h3>
+              <p class="state">{p.state}</p>
+              <p>{p.text}</p>
+              <p class="tags">{p.stack.map((s) => <span>{s}</span>)}</p>
+              <a href={p.link}>{p.label}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   </main>
 </Base>

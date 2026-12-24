@@ -1,30 +1,92 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { getPosts, readMinutes } from '../../lib/posts';
 import '../../styles/post.css';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
-  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, prev: posts[i - 1], next: posts[i + 1] } }));
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, total: posts.length, prev: posts[i - 1], next: posts[i + 1] } }));
 }
-const { post, prev, next } = Astro.props;
-const { title, description, sub, cover, coverAlt, og, date, order } = post.data;
+const { post, total, prev, next } = Astro.props;
+const { title, description, sub, cover, coverAlt, og, date, order, period, tags } = post.data;
 const { Content } = await render(post);
 const day = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'Asia/Seoul' });
+const near = [prev && { p: prev, l: '이전 글' }, next && { p: next, l: '다음 글' }].filter((x) => !!x);
 ---
 <Base title={title} description={description} og={og} type="article">
-  <div class="hero"><div class="hin">
-    <div class="htx">
+  <div class="prog" slot="progress" aria-hidden="true"><i id="prog"></i></div>
+  <main id="main">
+    <div class="head">
+      <p class="meta"><b>{total}편 중 {order}편</b><span>{period}</span><span>{readMinutes(post)}분 읽기</span></p>
       <h1>{title}</h1>
-      <p>{sub.map((s) => <>{s}<br /></>)}{order}편, {day.format(date)}</p>
+      <p class="sub">{sub.map((s, i) => <>{i > 0 && <br />}{s}</>)}</p>
+      <p class="tags">{tags.map((t) => <span>{t}</span>)}</p>
     </div>
-    <img src={cover} alt={coverAlt} width="880" height="770" />
-  </div></div>
-  <main class="article">
-    <Content />
-    <nav class="nav" aria-label="이전 글과 다음 글">
-      {prev && <a href={`/posts/${prev.id}/`}><small>이전 글, {prev.data.order}편</small>{prev.data.title}</a>}
-      {next && <a class="next" href={`/posts/${next.id}/`}><small>다음 글, {next.data.order}편</small>{next.data.title}</a>}
+    <img class="cover" src={cover} alt={coverAlt} width="1200" height="750" />
+    <div class="cols">
+      <article class="article" id="article">
+        <Content />
+        <p class="when">이 글은 {period}에 있던 일을 {day.format(date)}에 정리해 올린 것입니다.</p>
+      </article>
+      <aside class="toc"><nav aria-label="이 글의 순서"><b>이 글의 순서</b><ol id="toc"></ol></nav></aside>
+    </div>
+    <nav class="near" aria-label="이전 글과 다음 글">
+      {near.map(({ p, l }) => (
+        <a href={`/posts/${p.id}/`}>
+          <img src={p.data.cover} alt="" width="1200" height="750" loading="lazy" />
+          <span><small>{l}, {p.data.order}편</small>{p.data.title}</span>
+        </a>
+      ))}
     </nav>
   </main>
+  <dialog id="zoom" aria-label="크게 본 캡처"><img alt="" /><button type="button">닫기</button></dialog>
+  <script>
+    const art = document.getElementById('article')!;
+    const toc = document.getElementById('toc')!;
+    const bar = document.getElementById('prog')!;
+
+    // 목차는 본문의 h2 로 만듦
+    const heads = [...art.querySelectorAll('h2')];
+    const links = heads.map((h, i) => {
+      h.id = `s${i + 1}`;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent;
+      li.append(a);
+      toc.append(li);
+      return a;
+    });
+
+    // 읽은 만큼 채우는 막대와 지금 읽는 소제목 표시
+    const mark = () => {
+      const r = art.getBoundingClientRect();
+      const done = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      bar.style.transform = `scaleX(${done})`;
+      const now = heads.findLastIndex((h) => h.getBoundingClientRect().top < 140);
+      links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
+
+    // 캡처를 누르면 원래 크기로 봄
+    const box = document.getElementById('zoom') as HTMLDialogElement;
+    const big = box.querySelector('img')!;
+    for (const img of art.querySelectorAll<HTMLImageElement>('.scr img, .shot')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'zb';
+      btn.setAttribute('aria-label', `크게 보기, ${img.alt}`);
+      img.replaceWith(btn);
+      btn.append(img);
+      btn.addEventListener('click', () => {
+        big.src = img.src;
+        big.alt = img.alt;
+        box.showModal();
+      });
+    }
+    box.addEventListener('click', () => box.close());
+  </script>
 </Base>

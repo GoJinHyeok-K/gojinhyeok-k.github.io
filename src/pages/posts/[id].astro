@@ -26,6 +26,7 @@ const near = [prev && { p: prev, l: '이전 글' }, next && { p: next, l: '다�
     <img class="cover" src={cover} alt={coverAlt} width="1200" height="750" />
     <div class="cols">
       <article class="article" id="article">
+        <details class="mtoc"><summary>이 글의 순서</summary><ol></ol></details>
         <Content />
         <p class="when">이 글은 {period}에 있던 일을 {day.format(date)}에 정리해 올린 것입니다.</p>
       </article>
@@ -46,18 +47,41 @@ const near = [prev && { p: prev, l: '이전 글' }, next && { p: next, l: '다�
     const toc = document.getElementById('toc')!;
     const bar = document.getElementById('prog')!;
 
-    // 목차는 본문의 h2 로 만듦
-    const heads = [...art.querySelectorAll('h2')];
-    const links = heads.map((h, i) => {
-      h.id = `s${i + 1}`;
+    // 목차는 본문의 소제목으로 만듦. 넓은 화면은 오른쪽, 좁은 화면은 접힌 목록
+    const heads = [...art.querySelectorAll<HTMLElement>('h2, h3')].filter((h) => h.id !== 'terms');
+    const small = art.querySelector<HTMLDetailsElement>('.mtoc')!;
+    const item = (h: HTMLElement, to: Element) => {
       const li = document.createElement('li');
       const a = document.createElement('a');
+      if (h.tagName === 'H3') li.className = 'in';
       a.href = `#${h.id}`;
       a.textContent = h.textContent;
       li.append(a);
-      toc.append(li);
+      to.append(li);
       return a;
-    });
+    };
+    heads.forEach((h) => item(h, small.querySelector('ol')!).addEventListener('click', () => (small.open = false)));
+    const links = heads.map((h) => item(h, toc));
+
+    // 소제목 옆 버튼을 누르면 그 부분의 주소를 복사
+    for (const h of heads) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cp';
+      btn.textContent = '#';
+      btn.setAttribute('aria-label', '이 부분 주소 복사');
+      btn.addEventListener('click', async () => {
+        history.replaceState(null, '', `#${h.id}`);
+        try {
+          await navigator.clipboard.writeText(location.href);
+          btn.textContent = '주소 복사됨';
+        } catch {
+          btn.textContent = '주소창에서 복사하세요';
+        }
+        setTimeout(() => (btn.textContent = '#'), 1600);
+      });
+      h.append(btn);
+    }
 
     // 읽은 만큼 채우는 막대와 지금 읽는 소제목 표시
     const mark = () => {

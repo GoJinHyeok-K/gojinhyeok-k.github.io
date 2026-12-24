@@ -22,7 +22,7 @@ og: /posts/02-choosing-tools/og.png
 <div>Spring MVC</div><div><b>Spring Cloud Gateway</b></div><div>같은 Spring, 역할만 입구로 이동</div>
 </div></div><figcaption>그림 1. 알던 기술과 고른 기술을 짝지었습니다.</figcaption></figure>
 
-<h2>입구는 익숙한 Spring으로</h2>
+<h2 id="gateway">입구는 익숙한 Spring으로</h2>
 <p>모든 요청은 Spring Cloud Gateway를 먼저 지납니다. 로그인과 권한을 여기서 끝내고, 뒤에 있는 서버는 자기 일만 합니다. 보안을 가장 중요하게 봤기 때문에 입구만큼은 Spring을 골랐습니다.</p>
 <p>요청 하나가 화면에 보일 종목 정보로 돌아오기까지 다섯 곳을 지납니다.</p>
 <figure><div class="fig"><p class="ft">보안은 앞의 세 단계에서 끝납니다</p>
@@ -47,7 +47,7 @@ og: /posts/02-choosing-tools/og.png
 <p style="margin-top:28px">입구에서 하는 일 하나를 코드로 보면 이렇습니다. 사용자가 보낸 사용자 번호와 권한 헤더는 지우고, 서버가 확인한 값만 다시 넣습니다. 헤더를 꾸며서 다른 사람인 척하는 것을 막습니다.</p>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(850px,100%)"><img src="/posts/02-choosing-tools/header.webp" width="850" height="498" alt="VS Code에서 연 UserHeaderFilter.java의 getHeaderNames 메서드"></div><figcaption>그림 4. Gateway 소스입니다. 뒤에 있는 서버는 이 값만 믿습니다.</figcaption></figure>
 
-<h3>로그아웃이 되는 토큰을 만들었다</h3>
+<h3 id="token">로그아웃이 되는 토큰을 만들었다</h3>
 <p>JWT는 서버가 기억하지 않아도 확인할 수 있어 편합니다. 대신 한번 내주면 만료될 때까지 취소할 수 없습니다. 로그아웃을 눌러도 토큰은 살아 있습니다. 그래서 수명이 다른 토큰 두 개로 나눴습니다.</p>
 <figure><div class="fig"><p class="ft">짧은 것은 확인만 하고, 긴 것은 취소할 수 있게</p>
 <div class="two"><div class="card"><h4>Access 토큰</h4><p class="big">30분</p><p class="sp">요청마다 함께 보냅니다. 서버에 저장하지 않고 서명만 확인합니다.</p></div>
@@ -57,12 +57,12 @@ og: /posts/02-choosing-tools/og.png
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(890px,100%)"><img src="/posts/02-choosing-tools/refresh.webp" width="890" height="435" alt="VS Code에서 연 RefreshTokenStore.java의 issue 메서드"></div><figcaption>그림 6. Refresh 토큰을 만드는 소스입니다. 55번 줄에서 줄인 값을 58번 줄에서 저장합니다.</figcaption></figure>
 <p>한계도 있습니다. 로그아웃한 뒤에도 이미 내준 Access 토큰은 최대 30분 동안 쓸 수 있습니다. 이 시간을 줄이면 안전해지지만 토큰을 더 자주 새로 받아야 합니다.</p>
 
-<h2>Go에서도 SQL은 직접 쓴다</h2>
+<h2 id="go">Go에서도 SQL은 직접 쓴다</h2>
 <p>화면에 데이터를 내주는 API는 Go로 만들었습니다. DB 접근에는 sqlc를 골랐습니다. SQL을 파일에 쓰면 Go 코드를 만들어 주는 도구입니다. MyBatis의 매퍼 XML을 쓰던 방식과 거의 같습니다.</p>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(860px,100%)"><img src="/posts/02-choosing-tools/sql.webp" width="860" height="335" alt="VS Code에서 연 invest_stock.sql의 종목 단건 조회 쿼리"></div><div class="scr" tabindex="0" style="max-width:min(1000px,100%)"><img src="/posts/02-choosing-tools/go.webp" width="1000" height="475" alt="VS Code에서 연 invest_stock.sql.go의 GetStockBySymbolRow 구조체"></div><figcaption>그림 7. 위의 SQL을 쓰면 아래의 Go 코드가 자동으로 생깁니다. stock-ai의 종목 조회 소스입니다.</figcaption></figure>
 <p>컬럼 이름을 잘못 쓰면 코드를 만드는 단계에서 알려 줍니다. 실행해 봐야 오타를 알 수 있는 매퍼 XML과 다른 점입니다.</p>
 
-<h2>빈칸이 많아서 XGBoost</h2>
+<h2 id="xgboost">빈칸이 많아서 XGBoost</h2>
 <p>주식 데이터에는 빈칸이 많습니다. 재무제표가 없는 종목도 있고, 뉴스는 대부분의 종목에 매일 나오지 않습니다.</p>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(760px,100%)"><img src="/posts/02-choosing-tools/miss.webp" width="760" height="341" alt="터미널에서 본 학습 로그. 수급 4.6%, 업종 7.2%, 재무 56.6%의 결측률"></div><figcaption>그림 8. 모델을 학습할 때 남은 로그입니다. 데이터마다 빈칸의 비율(결측률)이 찍혀 있습니다.</figcaption></figure>
 <figure><div class="fig"><p class="ft">뉴스는 100행 가운데 94행이 비어 있었습니다</p>
@@ -73,7 +73,7 @@ og: /posts/02-choosing-tools/og.png
 <figcaption>그림 9. 실제 학습 기록에 남은 항목별 빈칸 비율입니다. 전체는 약 297만 행입니다.</figcaption></figure>
 <p>XGBoost는 빈칸을 억지로 채우지 않아도 됩니다. 값이 없을 때 어느 쪽으로 보낼지까지 함께 배웁니다. 가짜 숫자로 채운 데이터를 믿는 것보다 낫다고 봤습니다.</p>
 
-<h2>버린 것들</h2>
+<h2 id="dropped">버린 것들</h2>
 <table><thead><tr><th>버린 것</th><th>이유</th></tr></thead><tbody>
 <tr><td>shadcn/ui, MUI, PrimeReact</td><td>화면 라이브러리를 세 번 바꾼 뒤 Mantine으로 정했습니다.</td></tr>
 <tr><td>비슷한 과거 패턴 검색</td><td>값의 크기를 맞추지 않으면 모든 종목이 거의 똑같다고 나왔습니다.</td></tr>
@@ -81,7 +81,7 @@ og: /posts/02-choosing-tools/og.png
 <tr><td>AI에게 매매 결정 맡기기</td><td>AI는 정보를 뽑는 일까지만 맡기기로 했습니다.</td></tr></tbody></table>
 <p style="margin-top:24px">화면 툴을 바꾸는 동안 정작 화면은 메뉴와 종목 목록에서 멈췄습니다. <strong>툴을 바꾸는 데 시간을 많이 썼습니다.</strong></p>
 
-<h2>다음 프로젝트에서 바꾼 것</h2>
+<h2 id="next">다음 프로젝트에서 바꾼 것</h2>
 <p><span class="nb">Q-Engine</span>에서는 서버를 세 개로 줄였습니다. 로그인은 Spring, 화면 조회는 Go, 계산은 Python이 맡습니다. Redis는 뺐습니다. 혼자 쓰는 시스템의 로그인 정보는 PostgreSQL에 저장해도 충분하기 때문입니다.</p>
 <p>브라우저가 토큰을 들고 있는 방식도 바꿉니다. 브라우저에는 화면의 스크립트가 읽을 수 없는 HttpOnly 쿠키만 두고, 토큰은 서버끼리만 주고받도록 설계했습니다.</p>
 <p>다음 글에서는 이 툴로 만든 예측 AI의 성적을 적겠습니다.</p>

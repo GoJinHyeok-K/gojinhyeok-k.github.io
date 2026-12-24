@@ -22,7 +22,7 @@ og: /posts/01-why-stock/og.png
 </div></div><figcaption>그림 1. 2025년 12월 10일에 적은 내용을 정리했습니다.</figcaption></figure>
 <p>세 번째 단계가 문제였습니다. 실패를 버리고 성공만 모으면 확률은 높아 보입니다. 운이 좋았던 것까지 함께 모이기 때문입니다. 이 사실은 한참 뒤에 알았습니다.</p>
 
-<h2>실력이 없어도 70%는 나온다</h2>
+<h2 id="luck">실력이 없어도 70%는 나온다</h2>
 <p>왜 문제인지 계산해 봤습니다. 동전을 던져서 아무렇게나 사고파는 AI 220개가 있습니다. 실력은 전혀 없습니다. 각자 20번씩 매매했을 때 성공률이 70% 이상인 AI는 평균 <strong>12.7개</strong>입니다.</p>
 <p>첫 계획대로라면 저는 이 열두세 개를 "검증된 AI"로 뽑아 추천을 받았을 것입니다.</p>
 <figure><div class="fig sim" id="sim"><p class="ft"><b id="sim-n">13개</b>가 운만으로 70%를 채웠습니다</p>
@@ -49,17 +49,17 @@ og: /posts/01-why-stock/og.png
 }
 </script>
 
-<h2>공부도 하고 싶었다</h2>
+<h2 id="study">공부도 하고 싶었다</h2>
 <p>그때까지 다뤄 본 기술은 Java, Spring Boot, JSP였습니다. 새로 만드는 김에 요즘 많이 쓰는 기술을 배우고 싶었습니다. 그래서 Go와 Python을 함께 넣었습니다.</p>
 
-<h2>그림은 점점 커졌다</h2>
+<h2 id="grow">그림은 점점 커졌다</h2>
 <p>AI 220개가 각자 다른 방법으로 종목을 고르고, 성적이 좋은 AI가 살아남는 구조를 생각했습니다. 뉴스를 읽는 AI, 주가의 움직임을 보는 AI, 지금과 비슷한 과거를 찾는 AI가 서로 겨루는 방식입니다.</p>
 <figure><div class="fig"><p class="ft">만들 것이 다섯 가지로 늘었습니다</p>
 <div class="stage" style="margin-top:0"><b>예측<small>핵심</small></b><div class="chips"><span>AI 220개 경쟁</span></div></div>
 <div class="stage"><b>사용자<small>화면</small></b><div class="chips"><span>웹 화면</span><span>AI 시뮬레이터</span><span>데스크톱 프로그램</span><span>카카오 챗봇</span></div></div></div>
 <figcaption>그림 3. 여러 사람이 쓰는 종목 추천 서비스까지 한 번에 생각했습니다.</figcaption></figure>
 
-<h2>그리고 다시 줄었다</h2>
+<h2 id="shrink">그리고 다시 줄었다</h2>
 <p>만들다 보니 하나씩 줄었습니다.</p>
 <table><thead><tr><th>계획</th><th>실제로 된 일</th></tr></thead><tbody>
 <tr><td>AI 220개 경쟁</td><td>비슷한 AI 220개는 사실상 10개나 다름없었습니다. 수가 많을수록 운 좋은 AI를 실력으로 착각하기 쉬웠습니다.</td></tr>
@@ -68,7 +68,7 @@ og: /posts/01-why-stock/og.png
 <tr><td>여러 사람이 쓰는 서비스</td><td>종목 추천을 돈 받고 팔려면 신고나 등록이 필요했습니다. 저 혼자 쓰는 도구로 바꿨습니다.</td></tr>
 <tr><td>데스크톱, 챗봇</td><td>완성하지 못했습니다.</td></tr></tbody></table>
 
-<h2>아이디어부터 1년</h2>
+<h2 id="year">아이디어부터 1년</h2>
 <p>방향은 여러 번 바뀌었지만 기획부터 서버, 데이터, 모델, 화면까지 직접 만들어 봤습니다.</p>
 <figure><div class="fig"><p class="ft">1년 동안 만든 것</p><div class="two keep">
 <div class="card"><div class="k"><b>125개</b><span>stock-ai 저장소의 커밋</span></div><div class="k"><b>297만 행</b><span>학습에 쓴 주가 데이터</span></div></div>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+import { log, months } from '../data/log';
+
+const posts = await getPosts();
+const nb = (s: string) => s.replaceAll('Q-Engine', '<span class="nb">Q-Engine</span>');
+---
+<Base title="날짜별 일지" description="2025년 12월 첫 아이디어부터 지금까지 한 일을 날짜별로 적었습니다." og={posts[posts.length - 1].data.og}>
+  <main id="main" class="wrap log">
+    <h1>날짜별 일지</h1>
+    <p class="lede">2025년 12월 첫 아이디어부터 지금까지 한 일 {log.length}개를 적었습니다. 밑줄이 있는 줄은 자세히 쓴 글로 이어집니다.</p>
+    {months().map((m) => (
+      <section>
+        <h2>{m.name}</h2>
+        <ol class="days-l">
+          {m.days.map(({ day, entry }) => (
+            <li><time datetime={entry.date}>{day}</time>{entry.link ? <a href={entry.link} set:html={nb(entry.text)} /> : <span set:html={nb(entry.text)} />}</li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</Base>

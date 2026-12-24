@@ -42,7 +42,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <div class="spl"><div class="a"><b>학습</b><span>2,186,324행</span></div><div class="g"></div><div class="b"><b>시험</b><span>551,018행</span></div></div>
 <div class="splx"><span>2021년 1월부터</span><span>비운 기간<br>3거래일</span><span>2025년 7월 31일부터</span></div></div>
 <figcaption>그림 3. 최종 학습 로그의 숫자입니다. 비운 칸은 알아보기 쉽게 넓게 그렸습니다.</figcaption></figure>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(990px,100%)"><img src="/posts/03-stock-ai-retrospective/split.webp" width="990" height="379" alt="VS Code에서 연 pattern.py의 기간 분할 코드"></div><figcaption>그림 4. 기간을 나누는 소스입니다. 253번 줄이 경계에서 3거래일을 뺍니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(990px,100%)"><img src="/posts/03-stock-ai-retrospective/split.webp" width="990" height="376" alt="VS Code에서 연 pattern.py의 기간 분할 코드"></div><figcaption>그림 4. 기간을 나누는 소스입니다. 234번 줄이 경계에서 3거래일을 뺍니다.</figcaption></figure>
 
 <h2>안 된 것</h2>
 <h3>예측 점수 0.669는 왜 착각이었나</h3>
@@ -54,7 +54,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <figcaption>그림 5. 예측 점수(AUC)입니다. 막대는 0.5에서 시작합니다.</figcaption></figure>
 <p>시장 전체가 오른 날에는 어떤 종목을 골라도 대부분 오릅니다. 모델은 <strong>오를 종목이 아니라 오르는 날</strong>을 맞히고 있었습니다.</p>
 <p>그래서 가장 좋은 모델을 고르는 기준부터 바꿨습니다. 전체 점수 대신 날짜별 점수로 고르게 한 커밋입니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1004px,100%)"><img src="/posts/03-stock-ai-retrospective/diffauc.webp" width="1004" height="484" alt="pattern.py의 변경 전후. 전체 AUC 기준이 날짜별 AUC 기준으로 바뀜"></div><figcaption>그림 6. pattern.py의 2026년 8월 4일 커밋입니다. 빨간 줄이 지운 코드, 초록 줄이 새로 넣은 코드입니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1004px,100%)"><img src="/posts/03-stock-ai-retrospective/diffauc.webp" width="1004" height="441" alt="pattern.py의 변경 전후. 전체 AUC 기준이 날짜별 AUC 기준으로 바뀜"></div><figcaption>그림 6. pattern.py의 2026년 8월 4일 커밋입니다. 빨간 줄이 지운 코드, 초록 줄이 새로 넣은 코드입니다.</figcaption></figure>
 
 <h3>하루에 3,238% 오른 종목이 있었다</h3>
 <p>주가 데이터에 하루 만에 33배가 된 종목이 있었습니다. 원인은 액면병합이었습니다. 여러 주를 한 주로 합치면 한 주의 가격은 뛰지만 가진 돈은 그대로입니다. 수집한 가격에는 이 조정이 빠져 있었습니다.</p>
@@ -73,7 +73,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <div class="key"><span><i></i>저장된 거래일</span><span><i class="x"></i>빠진 거래일 85일</span></div></div>
 <figcaption>그림 9. 빈칸의 수는 실제와 같고, 위치는 단순하게 그렸습니다.</figcaption></figure>
 <p>코스피 지수를 받는 수집기에는 마지막 날짜를 무시하고 처음부터 다시 받는 길을 만들었습니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1004px,100%)"><img src="/posts/03-stock-ai-retrospective/diffmax.webp" width="1004" height="372" alt="macro.py의 변경 전후. force_start 조건 네 줄이 추가됨"></div><figcaption>그림 10. macro.py의 2026년 8월 13일 커밋입니다. 빠진 구간을 다시 받도록 고쳤습니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1004px,100%)"><img src="/posts/03-stock-ai-retrospective/diffmax.webp" width="1004" height="330" alt="macro.py의 변경 전후. force_start 조건이 추가됨"></div><figcaption>그림 10. macro.py의 2026년 8월 13일 커밋입니다. 빠진 구간을 다시 받도록 고쳤습니다.</figcaption></figure>
 <p>지금은 거래일 달력과 하루씩 대조해 빠진 날을 모두 채우는 방식을 기준으로 삼습니다.</p>
 
 <h3>데이터를 더 넣으면 나아질까</h3>
@@ -96,7 +96,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <h2>된 것</h2>
 <h3>문제를 바꾸자 점수가 진짜가 되었다</h3>
 <p>정답의 기준을 "올랐는가"에서 "그날 상위 25% 안에 들었는가"로 바꿨습니다. 시장이 오른 날이든 내린 날이든 정답의 비율이 같아져서 날짜로 점수를 벌 수 없습니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1040px,100%)"><img src="/posts/03-stock-ai-retrospective/label.webp" width="1040" height="389" alt="VS Code에서 연 pattern.py의 정답 생성 코드"></div><figcaption>그림 14. 정답을 만드는 소스입니다. 216번과 217번 줄이 바꾼 기준이고, LABEL_TOP_PCT는 0.25입니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1040px,100%)"><img src="/posts/03-stock-ai-retrospective/label.webp" width="1040" height="366" alt="VS Code에서 연 pattern.py의 정답 생성 코드"></div><figcaption>그림 14. 정답을 만드는 소스입니다. 205번과 206번 줄이 바꾼 기준이고, LABEL_TOP_PCT는 0.25입니다.</figcaption></figure>
 <p style="margin-top:20px">주가를 다시 받고 정답 기준까지 바꾸자 같은 날 점수는 0.527에서 0.583으로 올랐습니다. 두 채점 방식의 차이도 0.142에서 0.002로 줄었습니다. 아래는 그때 남은 실제 학습 기록입니다.</p>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(760px,100%)"><img src="/posts/03-stock-ai-retrospective/train.webp" width="760" height="575" alt="터미널에서 본 학습 로그. 날짜별 AUC 0.5831, 상위 10개 적중률 41.4%"></div><figcaption>그림 15. 학습 로그에서 결과가 나온 부분입니다.</figcaption></figure>
 <figure><div class="fig"><p class="ft">10종목을 고르면 4종목이 상위 25% 안에 들었습니다</p>
@@ -113,7 +113,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 
 <h3>학습이 DB를 멈추지 않게 했다</h3>
 <p>학습과 DB가 메모리 15GB짜리 가상 머신 하나를 같이 썼습니다. 메모리가 바닥나면 리눅스가 프로세스 하나를 골라 강제로 끝내는데, 그것이 학습이 아니라 DB일 수 있습니다. 그래서 학습에 12GB 상한을 걸었습니다. 넘으면 DB보다 학습이 먼저 멈춥니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(990px,100%)"><img src="/posts/03-stock-ai-retrospective/mem.webp" width="990" height="429" alt="VS Code에서 연 pattern.py의 set_mem_limit 함수"></div><figcaption>그림 18. 메모리 상한을 거는 소스입니다. 164번 줄에서 운영체제에 상한을 맡깁니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(990px,100%)"><img src="/posts/03-stock-ai-retrospective/mem.webp" width="990" height="306" alt="VS Code에서 연 pattern.py의 set_mem_limit 함수"></div><figcaption>그림 18. 메모리 상한을 거는 소스입니다. 158번 줄에서 운영체제에 상한을 맡깁니다.</figcaption></figure>
 <p>실제로 2014년부터의 주가 567만 행을 학습하려 했을 때 이 상한에 걸려 멈췄습니다.</p>
 
 <h3>시스템의 뼈대가 남았다</h3>

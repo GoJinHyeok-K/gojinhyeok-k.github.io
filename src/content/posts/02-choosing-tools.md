@@ -14,8 +14,8 @@ og: /posts/02-choosing-tools/og.png
 
 <p>stock-ai에는 Java, Go, Python, TypeScript가 모두 들어갑니다. Java와 Spring만 쓰던 사람이 혼자 만들기에는 많은 편입니다.</p>
 <p>고를 때 바란 것은 세 가지였습니다. 요즘 많이 쓰는 기술일 것, 공부가 될 것, 그리고 <strong>무료일 것</strong>입니다.</p>
-<p>돌아보니 끝까지 남은 툴에는 공통점이 있었습니다. <strong>이미 아는 것에서 한 걸음만 옮긴 툴</strong>이었습니다. 반대로 화면 툴은 세 번 바뀌었습니다.</p>
-<figure><div class="fig"><p class="ft">남은 툴은 모두 익숙한 것의 옆자리였습니다</p>
+<p>끝까지 남은 툴은 대부분 <strong>이미 쓰던 것과 비슷한 툴</strong>이었습니다. 화면 툴은 세 번 바꿨습니다.</p>
+<figure><div class="fig"><p class="ft">남은 툴은 쓰던 것과 비슷했습니다</p>
 <div class="pair"><div class="h">알고 있던 것</div><div class="h">새로 고른 것</div><div class="h">닮은 점</div>
 <div>Oracle</div><div><b>PostgreSQL</b></div><div>SQL 감각을 그대로 사용</div>
 <div>MyBatis</div><div><b>sqlc</b></div><div>SQL을 직접 쓰고 코드는 연결만</div>
@@ -45,7 +45,7 @@ og: /posts/02-choosing-tools/og.png
       enabled: true</div>
 
 <p style="margin-top:28px">입구에서 하는 일 하나를 코드로 보면 이렇습니다. 사용자가 보낸 사용자 번호와 권한 헤더는 지우고, 서버가 확인한 값만 다시 넣습니다. 헤더를 꾸며서 다른 사람인 척하는 것을 막습니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(860px,100%)"><img src="/posts/02-choosing-tools/header.webp" width="860" height="521" alt="VS Code에서 연 UserHeaderFilter.java의 getHeaderNames 메서드"></div><figcaption>그림 4. Gateway 소스입니다. 뒤에 있는 서버는 이 값만 믿습니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(850px,100%)"><img src="/posts/02-choosing-tools/header.webp" width="850" height="498" alt="VS Code에서 연 UserHeaderFilter.java의 getHeaderNames 메서드"></div><figcaption>그림 4. Gateway 소스입니다. 뒤에 있는 서버는 이 값만 믿습니다.</figcaption></figure>
 
 <h3>로그아웃이 되는 토큰을 만들었다</h3>
 <p>JWT는 서버가 기억하지 않아도 확인할 수 있어 편합니다. 대신 한번 내주면 만료될 때까지 취소할 수 없습니다. 로그아웃을 눌러도 토큰은 살아 있습니다. 그래서 수명이 다른 토큰 두 개로 나눴습니다.</p>
@@ -54,7 +54,7 @@ og: /posts/02-choosing-tools/og.png
 <div class="card"><h4>Refresh 토큰</h4><p class="big">14일</p><p class="sp">Access 토큰을 새로 받을 때만 씁니다. Redis에 있으므로 지우면 바로 끝납니다. 한 번 쓰면 버리고 새로 줍니다.</p></div></div></div>
 <figcaption>그림 5. 권한을 바꾼 경우에도 토큰을 새로 받을 때 DB를 다시 읽어 반영합니다.</figcaption></figure>
 <p>Redis에는 토큰 원본 대신 SHA-256으로 줄인 값만 넣습니다. 저장소가 새어 나가도 그 값으로는 로그인할 수 없습니다. 비밀번호에 쓰는 BCrypt까지는 필요 없다고 판단했습니다. 사람이 정한 비밀번호와 달리 32바이트 난수는 추측해서 맞힐 수 없기 때문입니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(890px,100%)"><img src="/posts/02-choosing-tools/refresh.webp" width="890" height="441" alt="VS Code에서 연 RefreshTokenStore.java의 issue 메서드"></div><figcaption>그림 6. Refresh 토큰을 만드는 소스입니다. 56번 줄에서 줄인 값을 59번 줄에서 저장합니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(890px,100%)"><img src="/posts/02-choosing-tools/refresh.webp" width="890" height="435" alt="VS Code에서 연 RefreshTokenStore.java의 issue 메서드"></div><figcaption>그림 6. Refresh 토큰을 만드는 소스입니다. 55번 줄에서 줄인 값을 58번 줄에서 저장합니다.</figcaption></figure>
 <p>한계도 있습니다. 로그아웃한 뒤에도 이미 내준 Access 토큰은 최대 30분 동안 쓸 수 있습니다. 이 시간을 줄이면 안전해지지만 토큰을 더 자주 새로 받아야 합니다.</p>
 
 <h2>Go에서도 SQL은 직접 쓴다</h2>
@@ -79,7 +79,7 @@ og: /posts/02-choosing-tools/og.png
 <tr><td>비슷한 과거 패턴 검색</td><td>값의 크기를 맞추지 않으면 모든 종목이 거의 똑같다고 나왔습니다.</td></tr>
 <tr><td>뉴스로 살 종목 고르기</td><td>뉴스가 좋은 종목도 시장 평균보다 못했습니다.</td></tr>
 <tr><td>AI에게 매매 결정 맡기기</td><td>AI는 정보를 뽑는 일까지만 맡기기로 했습니다.</td></tr></tbody></table>
-<p style="margin-top:24px">화면 툴을 바꾸는 동안 정작 화면은 메뉴와 종목 목록에서 멈췄습니다. <strong>툴을 고르는 시간도 비용이었습니다.</strong></p>
+<p style="margin-top:24px">화면 툴을 바꾸는 동안 정작 화면은 메뉴와 종목 목록에서 멈췄습니다. <strong>툴을 바꾸는 데 시간을 많이 썼습니다.</strong></p>
 
 <h2>다음 프로젝트에서 바꾼 것</h2>
 <p><span class="nb">Q-Engine</span>에서는 서버를 세 개로 줄였습니다. 로그인은 Spring, 화면 조회는 Go, 계산은 Python이 맡습니다. Redis는 뺐습니다. 혼자 쓰는 시스템의 로그인 정보는 PostgreSQL에 저장해도 충분하기 때문입니다.</p>

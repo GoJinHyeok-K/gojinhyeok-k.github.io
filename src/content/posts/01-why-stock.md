@@ -12,7 +12,7 @@ coverAlt: 점 220개 가운데 운만으로 성공률 70%를 넘은 13개를 밝
 og: /posts/01-why-stock/og.png
 ---
 
-<p>2025년 12월, 전자정부프레임워크의 버전 차이를 찾아보고 있었습니다. 질문은 AI가 쓰는 데이터베이스로 이어졌고, 그 끝에 아이디어가 하나 나왔습니다. <strong>AI가 애널리스트처럼 종목을 고르게 하면 어떨까.</strong></p>
+<p>2025년 12월, 전자정부프레임워크의 버전 차이를 찾아보고 있었습니다. 그러다 AI가 쓰는 데이터베이스까지 찾아보게 되었고, <strong>AI가 애널리스트처럼 종목을 고르게 하면 어떨까</strong> 하는 생각이 들었습니다.</p>
 <figure><div class="fig"><p class="ft">첫 아이디어는 네 단계였습니다</p>
 <div class="vt">
 <div><b>예상</b><span>AI가 오를 종목을 고른다</span></div>
@@ -60,7 +60,7 @@ og: /posts/01-why-stock/og.png
 <figcaption>그림 3. 여러 사람이 쓰는 종목 추천 서비스까지 한 번에 생각했습니다.</figcaption></figure>
 
 <h2>그리고 다시 줄었다</h2>
-<p>만들면서 하나씩 이유를 만나 줄었습니다.</p>
+<p>만들다 보니 하나씩 줄었습니다.</p>
 <table><thead><tr><th>계획</th><th>실제로 된 일</th></tr></thead><tbody>
 <tr><td>AI 220개 경쟁</td><td>비슷한 AI 220개는 사실상 10개나 다름없었습니다. 수가 많을수록 운 좋은 AI를 실력으로 착각하기 쉬웠습니다.</td></tr>
 <tr><td>뉴스를 읽는 AI</td><td>살 종목을 고르는 데는 도움이 되지 않았습니다.</td></tr>
@@ -69,7 +69,7 @@ og: /posts/01-why-stock/og.png
 <tr><td>데스크톱, 챗봇</td><td>완성하지 못했습니다.</td></tr></tbody></table>
 
 <h2>아이디어부터 1년</h2>
-<p>방향은 여러 번 바뀌었지만 만든 양은 적지 않았습니다. 기획, 서버, 데이터, 모델, 화면을 모두 직접 다뤄 봤습니다.</p>
+<p>방향은 여러 번 바뀌었지만 기획부터 서버, 데이터, 모델, 화면까지 직접 만들어 봤습니다.</p>
 <figure><div class="fig"><p class="ft">1년 동안 만든 것</p><div class="two keep">
 <div class="card"><div class="k"><b>125개</b><span>stock-ai 저장소의 커밋</span></div><div class="k"><b>297만 행</b><span>학습에 쓴 주가 데이터</span></div></div>
 <div class="card"><div class="k"><b>4개 언어</b><span>Java, Go, Python, TypeScript</span></div><div class="k"><b>9개</b><span>나눠 띄운 컨테이너</span></div></div>
@@ -85,7 +85,7 @@ og: /posts/01-why-stock/og.png
 <div class="on"><b>11월</b><span>실제로 살 수 있는 조건으로 다시 채점, 코스피를 이기지 못함</span></div>
 <div><b>12월</b><span>새 프로젝트 <span class="nb">Q-Engine</span> 설계 시작</span></div>
 </div></div><figcaption>그림 5. 2025년 12월부터 2026년 12월까지의 기록입니다.</figcaption></figure>
-<p>아래는 저장소에 남은 처음 넉 달의 커밋입니다. 빈 저장소에서 시작해 수집기를 붙이고 첫 예측 모델을 고치기까지의 순서입니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1040px,100%)"><img src="/posts/01-why-stock/gitlog.webp" width="1040" height="323" alt="터미널에서 git log로 본 첫 커밋 12개"></div><figcaption>그림 6. stock-ai의 첫 커밋 12개입니다.</figcaption></figure>
-<p>오를 종목을 추천하는 프로그램이라면 "지수를 이길 수 있나"부터 확인해야 했습니다. 그 답을 아이디어가 나온 지 열한 달 만에 처음 확인했습니다. 순서가 틀렸습니다.</p>
+<p>아래는 저장소에 남은 처음 석 달의 커밋입니다. 빈 저장소에서 시작해 주가와 뉴스를 매일 자동으로 수집하기까지입니다.</p>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1030px,100%)"><img src="/posts/01-why-stock/gitlog.webp" width="1030" height="281" alt="터미널에서 git log로 본 첫 커밋 10개"></div><figcaption>그림 6. stock-ai의 첫 커밋 10개입니다.</figcaption></figure>
+<p>오를 종목을 추천하는 프로그램이라면 "지수를 이길 수 있나"부터 확인해야 했습니다. 저는 아이디어가 나온 지 열한 달이 지나서야 확인했습니다.</p>
 <p>대신 배우고 싶던 기술은 직접 고르고 버려 봤습니다. 다음 글에서는 그 이야기를 적겠습니다.</p>

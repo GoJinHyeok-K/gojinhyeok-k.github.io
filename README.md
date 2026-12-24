@@ -1,0 +1,9 @@
+# 경력 말고 없는 개발자의 개인 프로젝트 일지
+
+https://gojinhyeok-k.github.io
+
+Astro로 만든 개발 블로그입니다. `main` 브랜치에 올리면 GitHub Actions가 빌드해서 배포합니다.
+
+- 글: `src/content/posts/*.md`
+- 글 이미지: `public/posts/<글 이름>/`
+- 로컬 실행: `npm install` 뒤 `npm run dev`

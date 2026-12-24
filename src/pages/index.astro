@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="경력 말고 없는 개발자의 개인 프로젝트 일지" description="주식 프로젝트를 시작한 계기부터 실패, 그리고 새로 만드는 Q-Engine까지 순서대로 적는 개발 일지입니다." og={posts[posts.length - 1].data.og}>
+  <div class="intro"><div>
+    <h1>경력 말고 없는 개발자의<br />개인 프로젝트 일지</h1>
+    <p>주식 프로젝트에서 틀린 것과 고친 것을 순서대로 적습니다.</p>
+  </div></div>
+  <main class="list">
+    {posts.map((p) => (
+      <a class="post" href={`/posts/${p.id}/`}>
+        <img src={p.data.og} alt="" width="1200" height="630" />
+        <div>
+          <small>{p.data.order}편</small>
+          <h2>{p.data.title}</h2>
+          <p set:html={p.data.description.replace('Q-Engine', '<span class="nb">Q-Engine</span>')} />
+        </div>
+      </a>
+    ))}
+  </main>
+</Base>

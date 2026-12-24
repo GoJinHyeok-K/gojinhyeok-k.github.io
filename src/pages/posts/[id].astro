@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '../../styles/post.css';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, prev: posts[i - 1], next: posts[i + 1] } }));
+}
+const { post, prev, next } = Astro.props;
+const { title, description, sub, cover, coverAlt, og, date, order } = post.data;
+const { Content } = await render(post);
+const day = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'Asia/Seoul' });
+---
+<Base title={title} description={description} og={og} type="article">
+  <div class="hero"><div class="hin">
+    <div class="htx">
+      <h1>{title}</h1>
+      <p>{sub.map((s) => <>{s}<br /></>)}{order}편, {day.format(date)}</p>
+    </div>
+    <img src={cover} alt={coverAlt} width="880" height="770" />
+  </div></div>
+  <main class="article">
+    <Content />
+    <nav class="nav" aria-label="이전 글과 다음 글">
+      {prev && <a href={`/posts/${prev.id}/`}><small>이전 글, {prev.data.order}편</small>{prev.data.title}</a>}
+      {next && <a class="next" href={`/posts/${next.id}/`}><small>다음 글, {next.data.order}편</small>{next.data.title}</a>}
+    </nav>
+  </main>
+</Base>

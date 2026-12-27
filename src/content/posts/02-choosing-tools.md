@@ -1,14 +1,14 @@
 ---
-title: 화면 툴을 세 번 버리고 네 번째에 정착했습니다
-description: Java 개발자가 Go, Python, React를 고른 기준과 버린 툴을 정리했습니다.
+title: 로그인은 Spring, 조회는 Go, 예측은 Python으로 나눴습니다
+description: Java 개발자가 서버를 나눈 기준과 인증, 데이터 접근을 만든 방법입니다.
 order: 2
 date: 2026-12-24
 period: 2026년 1월 ~ 8월
 tags: [Spring, Go, XGBoost]
 sub:
-  - 개인 프로젝트 stock-ai에서 툴을 고른 기록
+  - 개인 프로젝트 stock-ai의 서버 구조와 툴 선택
 cover: /posts/02-choosing-tools/cover.webp
-coverAlt: shadcn/ui, MUI, PrimeReact에는 취소선이 있고 마지막 Mantine만 남은 그림
+coverAlt: Spring Gateway는 로그인과 보안, Go API는 조회, Python은 수집과 예측을 맡는다고 적은 그림
 og: /posts/02-choosing-tools/og.png
 ---
 
@@ -73,15 +73,15 @@ og: /posts/02-choosing-tools/og.png
 <figcaption>그림 9. 실제 학습 기록에 남은 항목별 빈칸 비율입니다. 전체는 약 297만 행입니다.</figcaption></figure>
 <p>XGBoost는 빈칸을 억지로 채우지 않아도 됩니다. 값이 없을 때 어느 쪽으로 보낼지까지 함께 배웁니다. 가짜 숫자로 채운 데이터를 믿는 것보다 낫다고 봤습니다.</p>
 
-<h2 id="dropped">버린 것들</h2>
+<h2 id="dropped">비교하고 뺀 것들</h2>
 <table><thead><tr><th>버린 것</th><th>이유</th></tr></thead><tbody>
 <tr><td>shadcn/ui, MUI, PrimeReact</td><td>화면 라이브러리를 세 번 바꾼 뒤 Mantine으로 정했습니다.</td></tr>
 <tr><td>비슷한 과거 패턴 검색</td><td>값의 크기를 맞추지 않으면 모든 종목이 거의 똑같다고 나왔습니다.</td></tr>
 <tr><td>뉴스로 살 종목 고르기</td><td>뉴스가 좋은 종목도 시장 평균보다 못했습니다.</td></tr>
 <tr><td>AI에게 매매 결정 맡기기</td><td>AI는 정보를 뽑는 일까지만 맡기기로 했습니다.</td></tr></tbody></table>
-<p style="margin-top:24px">화면 툴을 바꾸는 동안 정작 화면은 메뉴와 종목 목록에서 멈췄습니다. <strong>툴을 바꾸는 데 시간을 많이 썼습니다.</strong></p>
+<p style="margin-top:24px">화면은 Mantine으로 메뉴와 종목 목록까지 만들었습니다.</p>
 
 <h2 id="next">다음 프로젝트에서 바꾼 것</h2>
 <p><span class="nb">Q-Engine</span>에서는 서버를 세 개로 줄였습니다. 로그인은 Spring, 화면 조회는 Go, 계산은 Python이 맡습니다. Redis는 뺐습니다. 혼자 쓰는 시스템의 로그인 정보는 PostgreSQL에 저장해도 충분하기 때문입니다.</p>
 <p>브라우저가 토큰을 들고 있는 방식도 바꿉니다. 브라우저에는 화면의 스크립트가 읽을 수 없는 HttpOnly 쿠키만 두고, 토큰은 서버끼리만 주고받도록 설계했습니다.</p>
-<p>다음 글에서는 이 툴로 만든 예측 AI의 성적을 적겠습니다.</p>
+<p>다음 글에서는 이 구조 위에 만든 예측 모델과 검증 과정을 적겠습니다.</p>

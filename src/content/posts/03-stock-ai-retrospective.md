@@ -1,30 +1,30 @@
 ---
-title: 주가 예측 AI를 만들었지만 코스피를 이기지 못했습니다
-description: 주가 297만 행으로 학습한 모델이 왜 졌는지, 무엇이 남았는지 그림으로 정리했습니다.
+title: 주가 297만 행으로 예측 모델을 만들고 검증했습니다
+description: 데이터 오류를 찾아 고치고, 채점 기준을 바꾸고, 실제로 살 수 있는 조건에서 확인한 기록입니다.
 order: 3
 date: 2026-12-24
 period: 2026년 6월 ~ 11월
-tags: [Python, XGBoost, 회고]
+tags: [Python, XGBoost, 검증]
 sub:
   - 개인 프로젝트 stock-ai를 만들고 채점한 기록
   - 그래프는 백테스트로 계산한 연 환산 수익률입니다
 cover: /posts/03-stock-ai-retrospective/cover.webp
-coverAlt: 가장 좋았던 AI 57.9퍼센트, 코스피 보유 98.4퍼센트를 비교한 막대그래프
+coverAlt: 모델이 고른 10종목의 적중률 41.4퍼센트와 무작위 25.1퍼센트를 비교한 막대그래프
 og: /posts/03-stock-ai-retrospective/og.png
 ---
 
-<p>주가 297만 행을 학습한 모델이 고른 종목과, 아무것도 고르지 않고 코스피를 그대로 들고 있는 경우를 같은 기간에 비교했습니다. 연 환산 수익률은 57.9% 대 98.4%였습니다. <strong>모델이 졌습니다.</strong></p>
-<p>만든 것과 틀린 것, 남은 것을 적었습니다. 수익률은 모두 과거 데이터로 계산한 백테스트 결과입니다.</p>
+<p>주가 297만 행을 학습하는 예측 모델을 만들었습니다. 모델이 고른 10종목 가운데 <strong>41.4%</strong>가 그날 상위 25% 안에 들었습니다. 무작위로 고르면 25.1%입니다.</p>
+<p>수익률은 코스피에 못 미쳤습니다. 같은 기간 연 환산으로 57.9% 대 98.4%였습니다. 이 글에는 시스템의 구조와 데이터 오류를 찾아 고친 과정을 적었습니다. 수익률은 모두 과거 데이터로 계산한 백테스트 결과입니다.</p>
 
 <figure><div class="fig"><div class="two">
-<div class="card"><h4>안 된 것</h4>
-<div class="k"><b>0.669</b><span>좋아 보였지만 착각이었던 예측 점수</span></div>
-<div class="k"><b>+3,238%</b><span>하루 만에 올랐다고 기록된 잘못된 주가</span></div>
-<div class="k"><b>85일</b><span>수집에서 빠졌는데 몰랐던 거래일</span></div></div>
-<div class="card"><h4>된 것</h4>
+<div class="card"><h4>만든 결과</h4>
 <div class="k"><b>41.4%</b><span>상위 10종목 적중률, 무작위는 25.1%</span></div>
 <div class="k"><b>-47% 대신 -29%</b><span>폭락 방어 규칙을 쓴 최대 낙폭</span></div>
 <div class="k"><b>9개</b><span>컨테이너로 나눠 연결한 시스템</span></div></div>
+<div class="card"><h4>찾아서 고친 문제</h4>
+<div class="k"><b>0.669</b><span>날짜 효과로 부풀어 있던 예측 점수</span></div>
+<div class="k"><b>+3,238%</b><span>액면병합이 반영되지 않은 주가</span></div>
+<div class="k"><b>85일</b><span>지수 데이터에서 빠져 있던 거래일</span></div></div>
 </div></div><figcaption>그림 1. 숫자로 본 stock-ai의 결과입니다.</figcaption></figure>
 
 <h2 id="system">무엇으로 만들었나</h2>
@@ -34,7 +34,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <div class="stage"><b>저장하기<small>Docker</small></b><div class="chips"><span>PostgreSQL</span><span>TimescaleDB</span><span>pgvector</span><span>Elasticsearch</span><span>Redis</span></div></div>
 <div class="stage"><b>예측하기<small>Python</small></b><div class="chips"><span>XGBoost, 피처 40개</span><span>뉴스 감성 분석(GPT)</span><span>유사 패턴 검색</span></div></div>
 <div class="stage"><b>보여주기<small>Java, Go, TS</small></b><div class="chips"><span>Spring Cloud Gateway</span><span>JWT 인증</span><span>Go API(Gin, sqlc)</span><span>React 19, Mantine</span></div></div>
-</div><figcaption>그림 2. 시스템 구성입니다. 화면은 메뉴와 종목 목록까지 만들고 멈췄습니다.</figcaption></figure>
+</div><figcaption>그림 2. 시스템 구성입니다. 화면은 메뉴와 종목 목록까지 만들었습니다.</figcaption></figure>
 
 <h3 id="split">시험 문제를 미리 보지 않게 했다</h3>
 <p>과거로 학습하고 그 뒤의 기간으로 채점했습니다. 날짜를 섞어서 나누면 모델이 미래를 미리 보게 됩니다. 정답이 3거래일 뒤의 수익률이므로, 두 기간 사이도 3거래일을 비웠습니다. 비우지 않으면 학습 마지막 날의 정답에 시험 기간의 주가가 들어갑니다.</p>
@@ -44,8 +44,8 @@ og: /posts/03-stock-ai-retrospective/og.png
 <figcaption>그림 3. 최종 학습 로그의 숫자입니다. 비운 칸은 알아보기 쉽게 넓게 그렸습니다.</figcaption></figure>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(990px,100%)"><img src="/posts/03-stock-ai-retrospective/split.webp" width="990" height="386" alt="VS Code에서 연 pattern.py의 기간 분할 코드"></div><figcaption>그림 4. 기간을 나누는 소스입니다. 232번 줄이 경계에서 3거래일을 뺍니다.</figcaption></figure>
 
-<h2 id="failed">안 된 것</h2>
-<h3 id="auc">예측 점수 0.669는 왜 착각이었나</h3>
+<h2 id="failed">검증하면서 찾은 문제</h2>
+<h3 id="auc">예측 점수 0.669를 다시 채점했다</h3>
 <p>처음 점수는 0.669였습니다. 0.5가 동전 던지기 수준이니 꽤 좋아 보였습니다. 그런데 같은 날의 종목끼리만 비교해 다시 채점하자 0.527로 떨어졌습니다.</p>
 <figure><div class="fig"><p class="ft">날짜 효과를 빼자 실력이 거의 남지 않았습니다</p>
 <div class="row"><div class="l"><span>전체를 한꺼번에 채점</span><b>0.669</b></div><div class="bar"><i style="width:84.5%"></i></div></div>
@@ -67,7 +67,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1090px,100%)"><img src="/posts/03-stock-ai-retrospective/skip.webp" width="1090" height="396" alt="VS Code에서 연 옛 price.py. 이미 수집한 종목을 건너뜀"></div><figcaption>그림 8. 처음 만든 주가 수집기입니다. 117번 줄에서 최근 데이터가 있는 종목을 골라 두고, 뒤에서 건너뜁니다.</figcaption></figure>
 <p>학습 데이터에 이런 가짜 급등이 섞여 있었습니다. 수정주가를 주는 출처로 바꿔 전 종목 주가를 처음부터 다시 받았습니다.</p>
 
-<h3 id="missing">빠진 데이터를 왜 세 번이나 놓쳤나</h3>
+<h3 id="missing">빠진 거래일 85일을 찾았다</h3>
 <p>수집기는 저장된 마지막 날짜를 보고 그다음 날부터 받았습니다. 중간이 비어 있어도 마지막 날짜만 최신이면 정상으로 판단했습니다. 코스피 지수에서만 85거래일이 비어 있었고, 같은 실수가 수집기 세 곳에서 나왔습니다.</p>
 <figure><div class="fig"><p class="ft">마지막 칸만 확인하면 가운데 구멍은 보이지 않습니다</p><div class="days" role="img" aria-label="거래일 250칸 가운데 85칸이 비어 있는 그림"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="key"><span><i></i>저장된 거래일</span><span><i class="x"></i>빠진 거래일 85일</span></div></div>
@@ -77,7 +77,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <p>지금은 거래일 달력과 하루씩 대조해 빠진 날을 모두 채우는 방식을 기준으로 삼습니다.</p>
 
 <h3 id="more-data">데이터를 더 넣으면 나아질까</h3>
-<p>점수가 아쉬우니 과거를 더 넣어 보고 싶었습니다. 시험 기간은 그대로 두고 학습 시작만 2021년에서 2019년으로 앞당겼습니다. 학습 데이터는 41% 늘었지만 결과는 조금 나빠졌습니다.</p>
+<p>과거 데이터를 늘리면 점수가 오르는지 시험했습니다. 시험 기간은 그대로 두고 학습 시작만 2021년에서 2019년으로 앞당겼습니다. 학습 데이터는 41% 늘었지만 결과는 조금 나빠졌습니다.</p>
 <figure><div class="fig"><p class="ft">데이터가 많은 쪽이 더 나쁜 결과를 냈습니다</p>
 <div class="two keep"><div class="card"><h4>2021년부터</h4><div class="k"><b>215만 행</b><span>학습 데이터</span></div><div class="k"><b>+1.49%p</b><span>시장 평균보다 더 번 폭</span></div><div class="k"><b>0.5835</b><span>같은 날 점수</span></div></div>
 <div class="card"><h4>2019년부터</h4><div class="k"><b>303만 행</b><span>학습 데이터</span></div><div class="k"><b>+1.38%p</b><span>시장 평균보다 더 번 폭</span></div><div class="k"><b>0.5817</b><span>같은 날 점수</span></div></div></div></div>
@@ -91,9 +91,9 @@ og: /posts/03-stock-ai-retrospective/og.png
 <figure><div class="fig"><p class="ft">대표 구성 네 가지 모두 코스피보다 수익이 낮았습니다</p>
 <div class="cmp"><div class="h">구성</div><div class="h">연 환산 수익률</div><div class="h">최대 낙폭</div><div class="n top1">코스피 보유</div><div class="v top1"><i style="width:49.2%"></i>98.4%</div><div class="v top1">-39%</div><div class="n">10일 보유, 전체 종목</div><div class="v"><i style="width:28.9%"></i>57.9%</div><div class="v">-36%</div><div class="n">10일 보유, 거래 많은 종목</div><div class="v"><i style="width:15.2%"></i>30.3%</div><div class="v">-51%</div><div class="n">10일 보유, 하락장에 쉼</div><div class="v"><i style="width:12.7%"></i>25.4%</div><div class="v">-20%</div><div class="n">3일 보유</div><div class="v"><i style="width:1.0%"></i>1.0%</div><div class="v">-54%</div></div></div>
 <figcaption>그림 13. 2025년 7월 25일부터 2026년 9월 4일까지 272거래일 백테스트입니다. 최대 낙폭은 고점에서 가장 많이 떨어진 폭입니다.</figcaption></figure>
-<p>더 아쉬운 것은 순서입니다. 서버, 인증, API를 다 만든 뒤에야 이 비교를 했습니다. 맨 처음에 했어야 할 비교였습니다.</p>
+<p>이 비교는 서버, 인증, API를 만든 뒤에 했습니다. 다음 프로젝트에서는 가장 먼저 하도록 순서를 바꿨습니다.</p>
 
-<h2 id="worked">된 것</h2>
+<h2 id="worked">고친 뒤 나아진 것</h2>
 <h3 id="label">정답 기준을 바꾸고 다시 채점했다</h3>
 <p>정답의 기준을 "올랐는가"에서 "그날 상위 25% 안에 들었는가"로 바꿨습니다. 시장이 오른 날이든 내린 날이든 정답의 비율이 같아져서 날짜로 점수를 벌 수 없습니다.</p>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(1030px,100%)"><img src="/posts/03-stock-ai-retrospective/label.webp" width="1030" height="367" alt="VS Code에서 연 pattern.py의 정답 생성 코드"></div><figcaption>그림 14. 정답을 만드는 소스입니다. 203번과 204번 줄이 바꾼 기준이고, LABEL_TOP_PCT는 0.25입니다.</figcaption></figure>
@@ -125,7 +125,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <tr><td>잘못된 주가로 학습</td><td>학습 전에 하루 상승률이 비정상인 행부터 찾습니다.</td></tr>
 <tr><td>빠진 날을 모름</td><td>마지막 날짜만 보지 않고 거래일 달력과 하루씩 비교합니다.</td></tr>
 <tr><td>지수 비교가 마지막</td><td>화면과 서버보다 지수 비교를 먼저 합니다.</td></tr></tbody></table>
-<p style="margin-top:24px">지수는 이기지 못했지만 잘못된 숫자를 찾는 방법은 배웠습니다. 다음 글에서는 이 기준으로 <span class="nb">Q-Engine</span>을 어떻게 설계했는지 적겠습니다.</p>
+<p style="margin-top:24px">다음 글에서는 이 기준으로 <span class="nb">Q-Engine</span>을 어떻게 설계했는지 적겠습니다.</p>
 
 <h3 id="terms">측정 조건</h3>
 <div class="note"><ul>

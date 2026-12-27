@@ -13,8 +13,8 @@ const nb = (s: string) => s.replaceAll('Q-Engine', '<span class="nb">Q-Engine</s
 const projects = [
   {
     name: 'stock-ai',
-    state: '2026년 11월에 마침',
-    text: '주가 297만 행을 학습해 오를 종목을 고르는 시스템입니다. 수집, 예측, 로그인, 조회 API를 만들었고 코스피를 이기지 못했습니다.',
+    state: '2026년 11월 완료',
+    text: '주가 297만 행을 학습해 오를 종목을 고르는 시스템입니다. 수집, 예측, 로그인, 조회 API를 만들었습니다. 고른 10종목의 적중률은 41.4%로 무작위 25.1%보다 높았고, 수익률은 코스피에 못 미쳤습니다.',
     stack: [
       ['Spring Cloud Gateway', '/posts/02-choosing-tools/#gateway'],
       ['JWT, Redis', '/posts/02-choosing-tools/#token'],
@@ -25,7 +25,7 @@ const projects = [
       ['Linux 메모리 제한', '/posts/03-stock-ai-retrospective/#memory'],
     ],
     link: '/posts/03-stock-ai-retrospective/',
-    label: '결과와 실패 원인 읽기',
+    label: '구조와 검증 결과 읽기',
   },
   {
     name: 'Q-Engine',
@@ -43,7 +43,7 @@ const projects = [
   },
 ];
 ---
-<Base title={BLOG} description="주식 프로젝트를 시작한 계기부터 실패, 그리고 새로 만드는 Q-Engine까지 순서대로 적는 개발 일지입니다." og={latest.data.og}>
+<Base title={BLOG} description="주식 분석 시스템 stock-ai와 새로 만드는 Q-Engine의 구조, 검증, 설계를 적는 개발 일지입니다." og={latest.data.og}>
   <main id="main">
     <section class="intro wrap">
       <h1>실무 경험밖에 없는<br />개발자의 개인 프로젝트 일지</h1>

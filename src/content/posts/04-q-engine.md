@@ -1,6 +1,6 @@
 ---
-title: 156번 시험에서 통과한 규칙은 3개였습니다
-description: stock-ai에서 틀린 경험을 그대로 규칙으로 바꾼 새 프로젝트, Q-Engine의 설계 기록입니다.
+title: 코드를 쓰기 전에 투자 규칙을 156번 시험했습니다
+description: 새 프로젝트 Q-Engine의 시험 방법과 서버 구조, 장애 대응을 정리한 설계 기록입니다.
 order: 4
 date: 2026-12-24
 period: 2026년 12월
@@ -12,17 +12,17 @@ coverAlt: 156번 시험 가운데 통과한 3개만 밝게 표시한 그림
 og: /posts/04-q-engine/og.png
 ---
 
-<p>stock-ai는 다 만든 뒤에 채점했습니다. <span class="nb">Q-Engine</span>에서는 <strong>코드를 만들기 전에 규칙부터 채점했습니다.</strong></p>
+<p><span class="nb">Q-Engine</span>은 투자 규칙을 과거 데이터로 시험하고, 통과한 것만 가상으로 돌려 보는 엔진입니다. <strong>코드를 만들기 전에 규칙부터 채점했습니다.</strong></p>
 <p>투자 규칙과 조건을 바꿔 가며 156번 시험했고, 과거 데이터 검증을 통과한 규칙은 3개였습니다. 몇 번 시험했는지도 함께 적었습니다. 많이 시험할수록 우연히 좋아 보이는 결과가 나오기 때문입니다.</p>
 
 <h2 id="rules">겪은 문제를 규칙으로 바꿨다</h2>
-<figure><div class="fig"><p class="ft"><span class="nb">Q-Engine</span>의 규칙은 stock-ai의 실패에서 나왔습니다</p>
+<figure><div class="fig"><p class="ft"><span class="nb">Q-Engine</span>의 규칙은 stock-ai를 만든 경험에서 나왔습니다</p>
 <div class="pair two2"><div class="h">stock-ai에서 겪은 일</div><div class="h"><span class="nb">Q-Engine</span>의 규칙</div>
 <div>지수와의 비교를 마지막에 함</div><div><b>지수를 처음부터 같은 화면에 놓습니다</b></div>
 <div>살 수 없는 가격으로 계산함</div><div><b>다음 날 시가로 사고 비용을 뺍니다</b></div>
 <div>빠진 날과 틀린 주가를 모름</div><div><b>데이터가 언제부터 쓸 수 있었는지 저장합니다</b></div>
 <div>서버를 두 달 꺼 두어 기록이 끊김</div><div><b>실전은 늘 켜 두는 전용 기기에서 돌립니다</b></div>
-</div></div><figcaption>그림 1. 실패마다 규칙을 하나씩 붙였습니다.</figcaption></figure>
+</div></div><figcaption>그림 1. 겪은 문제마다 규칙을 하나씩 붙였습니다.</figcaption></figure>
 
 <h2 id="count">156번이면 우연도 통과한다</h2>
 <p>시험 횟수를 세는 이유가 있습니다. 아무 효과가 없는 규칙도 스무 번에 한 번은 통과하는 기준이라고 해 보겠습니다. 156번 시험하면 약 8개가 우연만으로 통과합니다. <a href="/posts/01-why-stock/">1편</a>에서 실력 없는 AI가 70%를 넘었던 것과 같은 문제입니다.</p>
@@ -48,7 +48,7 @@ og: /posts/04-q-engine/og.png
 <p>과거를 하루씩 다시 돌리는 코드와 실시간으로 가상 매매하는 코드를 하나로 설계했습니다. 두 코드가 다르면 과거 성적이 좋아도 믿을 수 없습니다.</p>
 <figure><img class="shot" src="/posts/04-q-engine/replay.webp" width="1800" height="1094" alt="과거 재생 화면. 규칙 일곱 개와 KODEX200의 수익률 곡선"><figcaption>그림 4. 과거 재생 화면 설계안입니다. 곡선과 숫자는 2020년 1월부터 2026년 12월까지의 백테스트 결과입니다. 규칙 이름은 알파벳으로 바꿨습니다.</figcaption></figure>
 
-<h2 id="result">통과한 규칙도 지수보다 많이 벌지는 못했다</h2>
+<h2 id="result">통과한 규칙 셋은 낙폭을 줄였다</h2>
 <p>통과한 세 규칙을 섞은 계좌의 연 수익률은 17.7%였습니다. 같은 기간 KODEX200은 19.0%였습니다. 대신 가장 크게 떨어진 폭이 작았습니다.</p>
 <figure><div class="fig"><p class="ft">수익은 조금 낮고 낙폭은 더 작았습니다</p>
 <div class="two"><div class="card"><h4>연 수익률</h4>
@@ -58,7 +58,7 @@ og: /posts/04-q-engine/og.png
 <div class="row" style="margin-top:0"><div class="l"><span>세 규칙 혼합</span><b>-36.8%</b></div><div class="bar"><i class="m" style="width:61.3%"></i></div></div>
 <div class="row"><div class="l"><span>KODEX200</span><b>-50.2%</b></div><div class="bar"><i style="width:83.7%"></i></div></div></div></div></div>
 <figcaption>그림 5. 2020년 1월 2일부터 2026년 12월 11일까지의 백테스트입니다. 매매 비용과 상장폐지 종목을 포함했습니다.</figcaption></figure>
-<p>stock-ai였다면 이 결과를 다 만든 뒤에 알았을 것입니다. 이번에는 엔진을 만들기 전에 알았고, 그 뒤로도 이 성적을 넘을 방법을 같은 방식으로 계속 시험하고 있습니다. 횟수도 이어서 세고 있으며, 2026년 12월 24일까지 632번입니다.</p>
+<p>이 결과를 엔진을 만들기 전에 확인했습니다. 그 뒤로도 이 성적을 넘을 방법을 같은 방식으로 계속 시험하고 있습니다. 횟수도 이어서 세고 있으며, 2026년 12월 24일까지 632번입니다.</p>
 
 <h2 id="servers">서버 셋이 할 일과 하지 않을 일</h2>
 <p>stock-ai에서 쓰던 구조를 줄여 서버 세 개로 설계했습니다. 할 일보다 <strong>하지 않을 일</strong>을 먼저 정했습니다. 돈을 다루는 코드는 한 곳에만 있어야 하기 때문입니다.</p>
@@ -88,7 +88,7 @@ og: /posts/04-q-engine/og.png
 <div class="stage"><b>끝난 것</b><div class="chips"><span>규칙 검증</span><span>서버 구조 설계</span><span>화면 설계</span><span>개발 환경</span></div></div>
 <div class="stage"><b>시작하는 것</b><div class="chips"><span>공통 엔진 코드</span><span>데이터 수집</span></div></div>
 <div class="stage"><b>그다음</b><div class="chips"><span>실시간 가상 매매</span><span>알림</span><span>웹 화면</span></div></div>
-<p style="margin-top:24px">다음 글에서는 AI에게 실적 발표를 읽히고 채점한 시험을 적겠습니다.</p>
+<p style="margin-top:24px">다음 글에서는 AI의 판단을 실적 발표로 검증한 방법을 적겠습니다.</p>
 
 <h3 id="terms">측정 조건</h3>
 <div class="note"><ul>

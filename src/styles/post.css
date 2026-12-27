@@ -166,3 +166,16 @@ td:first-child{width:42%}
 .vt .on::before{background:var(--me)}.vt .on span{font-weight:700}
 @media(max-width:700px){.vt div{grid-template-columns:1fr;gap:0}}
 
+.rg>div{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center;font-size:16px;line-height:1.4}
+.rg .t{position:relative;height:74px}
+.rg .t::before{content:"";position:absolute;left:0;right:0;top:50px;height:2px;background:var(--track)}
+.rg .t i{position:absolute;top:44px;height:14px;border-radius:7px;background:var(--base);opacity:.6}
+.rg .t b{position:absolute;top:42px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--panel)}
+.rg .t b.m{background:var(--me)}
+.rg .t u{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:20px;font-weight:800;line-height:1.2;text-decoration:none}
+.rg .x div{position:relative;height:22px;font-size:14px;color:var(--sub)}
+.rg .x em{position:absolute;transform:translateX(-50%);font-style:normal}
+.simd.pr{grid-template-columns:repeat(29,1fr);gap:5px}
+.simd.pr i.g{background:var(--base)}
+.key i.t{background:var(--track)}
+@media(max-width:700px){.simd.pr{gap:3px}.rg>div{grid-template-columns:76px 1fr;gap:12px;font-size:15px}}

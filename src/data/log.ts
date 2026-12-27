@@ -30,6 +30,7 @@ export const log: Entry[] = [
   { date: '2026-12-13', text: '개발 환경을 WSL2로 옮기고 전체 작업 순서를 정했습니다.' },
   { date: '2026-12-21', text: 'Q-Engine 웹 화면의 기준 디자인을 정했습니다.', link: '/posts/04-q-engine/#replay' },
   { date: '2026-12-22', text: '서버를 세 개로 나누고 보안과 운영 기준을 정했습니다.', link: '/posts/04-q-engine/#servers' },
+  { date: '2026-12-24', text: 'AI에게 실적 발표 720개를 읽히고 채점했습니다.', link: '/posts/05-reading-test/#result' },
   { date: '2026-12-24', text: '투자 규칙 시험이 632번째까지 왔습니다.', link: '/posts/04-q-engine/#result' },
   { date: '2026-12-24', text: '이 블로그를 열었습니다.' },
 ];

@@ -38,6 +38,7 @@ h1,h2,h3{letter-spacing:-.022em;font-weight:800;text-wrap:balance}
 .sec{font-size:26px;margin:0 0 24px}
 #posts .sec{margin-top:88px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+@media(min-width:1000px){.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .post .meta{margin-top:18px}
 .post h3{font-size:21px;line-height:1.45;margin:6px 0 8px}
 .post>p:last-child{margin:0;font-size:16px;line-height:1.7;color:var(--sub)}

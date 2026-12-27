@@ -88,7 +88,7 @@ og: /posts/04-q-engine/og.png
 <div class="stage"><b>끝난 것</b><div class="chips"><span>규칙 검증</span><span>서버 구조 설계</span><span>화면 설계</span><span>개발 환경</span></div></div>
 <div class="stage"><b>시작하는 것</b><div class="chips"><span>공통 엔진 코드</span><span>데이터 수집</span></div></div>
 <div class="stage"><b>그다음</b><div class="chips"><span>실시간 가상 매매</span><span>알림</span><span>웹 화면</span></div></div>
-<p style="margin-top:24px">다음 글부터는 엔진을 만들면서 막힌 것과 고친 것을 적겠습니다.</p>
+<p style="margin-top:24px">다음 글에서는 AI에게 실적 발표를 읽히고 채점한 시험을 적겠습니다.</p>
 
 <h3 id="terms">측정 조건</h3>
 <div class="note"><ul>

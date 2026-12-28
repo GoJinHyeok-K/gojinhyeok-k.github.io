@@ -6,8 +6,11 @@ import { z } from 'astro/zod';
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
+    // 상단 탭 구분. 수익화는 money, 게임은 game
+    series: z.enum(['money', 'game']),
     title: z.string(),
     description: z.string(),
+    // 같은 탭 안에서의 순서
     order: z.number(),
     // date 는 올린 날, period 는 글이 다루는 시기
     date: z.coerce.date(),

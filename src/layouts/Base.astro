@@ -2,17 +2,21 @@
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '@fontsource/nanum-gothic-coding/400.css';
 import '../styles/global.css';
-import { BLOG } from '../lib/posts';
+import { BLOG, SERIES, type Series } from '../lib/posts';
 
 interface Props {
   title: string;
   description: string;
-  og: string;
+  og?: string;
+  series?: Series;
   type?: 'website' | 'article';
 }
-const { title, description, og, type = 'website' } = Astro.props;
+const { title, description, og, type = 'website', series } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(og, Astro.site);
+const image = og && new URL(og, Astro.site);
+const menu = series === 'game'
+  ? [['글', '/game/#posts'], ['프로젝트', '/game/#projects']]
+  : [['글', '/#posts'], ['일지', '/log/'], ['프로젝트', '/#projects']];
 ---
 <!doctype html>
 <html lang="ko">
@@ -28,9 +32,9 @@ const image = new URL(og, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={image} />
+    {image && <meta property="og:image" content={image} />}
     <meta property="og:locale" content="ko_KR" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <script is:inline>
       // 저장한 화면 모드를 그리기 전에 적용. 저장소를 못 쓰는 브라우저는 시스템 설정을 따름
       try {
@@ -44,15 +48,18 @@ const image = new URL(og, Astro.site);
     <header class="top">
       <div class="wrap">
         <a class="brand" href="/">개인 프로젝트 일지</a>
-        <nav aria-label="메뉴">
-          <a href="/#posts">글</a>
-          <a href="/log/">일지</a>
-          <a href="/#projects">프로젝트</a>
-          <a class="gh" href="https://github.com/GoJinHyeok-K">GitHub</a>
-          <button id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
-          </button>
+        <nav class="tabs" aria-label="프로젝트 고르기">
+          {Object.entries(SERIES).map(([id, s]) => (
+            <a href={s.home} aria-current={id === series ? (Astro.url.pathname === s.home ? 'page' : 'true') : undefined}>{s.label}</a>
+          ))}
         </nav>
+        <nav class="menu" aria-label="메뉴">
+          {menu.map(([name, to]) => <a href={to}>{name}</a>)}
+          <a class="gh" href="https://github.com/GoJinHyeok-K">GitHub</a>
+        </nav>
+        <button id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
+        </button>
       </div>
       <slot name="progress" />
     </header>
@@ -60,7 +67,7 @@ const image = new URL(og, Astro.site);
     <footer class="foot">
       <div class="wrap">
         <p><b>{BLOG}</b><br />직접 만들면서 겪은 일을 적습니다. <a href="https://github.com/GoJinHyeok-K">GitHub</a></p>
-        <p>글에 나오는 수익률은 모두 과거 데이터로 계산한 백테스트이며 투자 권유가 아닙니다.</p>
+        {series !== 'game' && <p>글에 나오는 수익률은 모두 과거 데이터로 계산한 백테스트이며 투자 권유가 아닙니다.</p>}
       </div>
     </footer>
     <script>

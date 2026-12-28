@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts('game');
+const stack = [
+  ['원소 합성', '/posts/game-01-atom/#atom'],
+  ['합성 장면', '/posts/game-01-atom/#scene'],
+  ['콤보', '/posts/game-02-combat/#combo'],
+  ['패링', '/posts/game-02-combat/#parry'],
+  ['적과 보스', '/posts/game-02-combat/#foe'],
+  ['캡슐 뽑기', '/posts/game-03-capsule/#card'],
+  ['두 배 확률', '/posts/game-03-capsule/#double'],
+];
+---
+<Base series="game" title="클로드와 재미 삼아 만드는 게임" description="아이디어를 내고 클로드에게 개발을 맡겨 만드는 3D 액션 게임의 설계 기록입니다." og={posts.at(-1)?.data.og}>
+  <main id="main">
+    <section class="intro wrap">
+      <h1>아이디어가 넘쳐서<br />재미 삼아 만드는 게임</h1>
+      <p>클로드의 성능을 시험해 볼 겸 시작한 3D 액션 게임입니다. 아이디어는 제가 내고 개발은 클로드가 맡습니다. 무엇을 정했고 왜 고쳤는지 글로 남깁니다.</p>
+    </section>
+
+    <section class="wrap" id="posts"><PostList posts={posts} /></section>
+
+    <section class="proj" id="projects">
+      <div class="wrap">
+        <h2 class="sec">프로젝트</h2>
+        <p class="hint">설계 이름을 누르면 그 내용을 적은 부분으로 바로 갑니다.</p>
+        <div class="projs">
+          <article>
+            <h3>3D 액션 게임</h3>
+            <p class="state">설계 단계, 이름은 아직 정하지 않음</p>
+            <p>몬스터에게서 원소를 모아 능력을 합성하고, 망치로 콤보를 이어 가는 3인칭 게임입니다. 기획과 시나리오는 제가, 개발은 AI 클로드가 Godot 4.8로 맡습니다.</p>
+            <ul class="tags" aria-label="게임에서 설계한 것">{stack.map(([name, to]) => <li><a href={to}>{name}</a></li>)}</ul>
+            <a class="more" href="/posts/game-01-atom/">첫 글부터 읽기</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

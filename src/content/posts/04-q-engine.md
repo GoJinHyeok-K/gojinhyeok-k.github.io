@@ -1,4 +1,5 @@
 ---
+series: money
 title: 코드를 쓰기 전에 투자 규칙을 156번 시험했습니다
 description: 새 프로젝트 Q-Engine의 시험 방법과 서버 구조, 장애 대응을 정리한 설계 기록입니다.
 order: 4

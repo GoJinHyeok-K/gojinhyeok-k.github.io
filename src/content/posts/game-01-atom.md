@@ -1,0 +1,96 @@
+---
+series: game
+title: 게임 능력을 원소 합성으로 설계했습니다
+description: 수소, 산소, 탄소, 질소 네 가지를 모아 물과 불꽃, 얼음, 증기 폭발을 만드는 규칙입니다.
+order: 1
+date: 2026-12-28
+period: 2026년 12월
+tags: [기획, 합성 규칙]
+sub:
+  - 3D 액션 게임의 능력 시스템 설계 기록
+cover: /posts/game-01-atom/cover.webp
+coverAlt: 수소와 산소가 붙은 물 분자와 탄소에 산소가 붙은 분자를 나란히 그린 그림
+og: /posts/game-01-atom/og.png
+---
+
+<p>몬스터를 잡으면 능력을 얻고, 능력을 합성해서 더 강해지는 3인칭 액션 게임을 설계하고 있습니다. 이 게임에서 몬스터가 떨어뜨리는 것은 <strong>수소, 산소, 탄소, 질소</strong>입니다. 원소를 맞게 모으면 물이 되고, 불꽃이 되고, 둘을 다시 합치면 증기 폭발이 됩니다.</p>
+<p>아이디어가 넘쳐서, 클로드의 성능을 시험해 볼 겸 재미 삼아 만드는 게임입니다. 기획과 시나리오는 제가 맡고, 개발은 AI 클로드가 맡습니다. 지금은 설계 단계이고, 이 글에는 능력을 원소로 바꾼 이유와 조합 규칙을 적었습니다.</p>
+<figure><div class="fig"><p class="ft">원소 네 가지로 능력 네 개를 만듭니다</p>
+<div class="two keep"><div class="card"><svg class="mol" viewBox="-12 0 208 96" role="img" aria-label="물, 수소 2, 산소 1"><circle cx="62" cy="62" r="12" fill="#fff" stroke="#a9b5c7" stroke-width="2"/><text x="62" y="67" fill="#12294f">H</text><circle cx="118" cy="62" r="12" fill="#fff" stroke="#a9b5c7" stroke-width="2"/><text x="118" y="67" fill="#12294f">H</text><circle cx="90" cy="42" r="21" fill="#1f56d8" stroke="#a9b5c7" stroke-width="0"/><text x="90" y="47" fill="#fff">O</text></svg><h4>물</h4><p>수소 2, 산소 1</p></div><div class="card"><svg class="mol" viewBox="-12 0 208 96" role="img" aria-label="불꽃, 탄소 1, 산소 2"><circle cx="50" cy="48" r="21" fill="#1f56d8" stroke="#a9b5c7" stroke-width="0"/><text x="50" y="53" fill="#fff">O</text><circle cx="130" cy="48" r="21" fill="#1f56d8" stroke="#a9b5c7" stroke-width="0"/><text x="130" y="53" fill="#fff">O</text><circle cx="90" cy="48" r="18" fill="#12294f" stroke="#a9b5c7" stroke-width="0"/><text x="90" y="53" fill="#fff">C</text></svg><h4>불꽃</h4><p>탄소 1, 산소 2</p></div><div class="card"><svg class="mol" viewBox="-12 0 208 96" role="img" aria-label="얼음, 물, 질소 2"><circle cx="34" cy="64" r="12" fill="#fff" stroke="#a9b5c7" stroke-width="2"/><text x="34" y="69" fill="#12294f">H</text><circle cx="82" cy="64" r="12" fill="#fff" stroke="#a9b5c7" stroke-width="2"/><text x="82" y="69" fill="#12294f">H</text><circle cx="58" cy="44" r="21" fill="#1f56d8" stroke="#a9b5c7" stroke-width="0"/><text x="58" y="49" fill="#fff">O</text><circle cx="118" cy="48" r="17" fill="#55698c" stroke="#a9b5c7" stroke-width="0"/><text x="118" y="53" fill="#fff">N</text><circle cx="146" cy="48" r="17" fill="#55698c" stroke="#a9b5c7" stroke-width="0"/><text x="146" y="53" fill="#fff">N</text></svg><h4>얼음</h4><p>물, 질소 2</p></div><div class="card"><svg class="mol" viewBox="-12 0 208 96" role="img" aria-label="증기 폭발, 물, 불꽃"><circle cx="18" cy="64" r="12" fill="#fff" stroke="#a9b5c7" stroke-width="2"/><text x="18" y="69" fill="#12294f">H</text><circle cx="62" cy="64" r="12" fill="#fff" stroke="#a9b5c7" stroke-width="2"/><text x="62" y="69" fill="#12294f">H</text><circle cx="40" cy="44" r="21" fill="#1f56d8" stroke="#a9b5c7" stroke-width="0"/><text x="40" y="49" fill="#fff">O</text><circle cx="102" cy="50" r="21" fill="#1f56d8" stroke="#a9b5c7" stroke-width="0"/><text x="102" y="55" fill="#fff">O</text><circle cx="162" cy="50" r="21" fill="#1f56d8" stroke="#a9b5c7" stroke-width="0"/><text x="162" y="55" fill="#fff">O</text><circle cx="132" cy="50" r="18" fill="#12294f" stroke="#a9b5c7" stroke-width="0"/><text x="132" y="55" fill="#fff">C</text></svg><h4>증기 폭발</h4><p>물, 불꽃</p></div></div>
+</div><figcaption>그림 1. 지금 정해 둔 조합입니다. 얼음과 증기 폭발은 먼저 만든 능력을 재료로 씁니다.</figcaption></figure>
+
+<h2 id="first">처음에는 불과 얼음을 그대로 주웠다</h2>
+<p>첫 구상은 단순했습니다. 몬스터를 잡으면 아이템이 떨어지고, 그 아이템에서 능력을 가져옵니다. 능력은 합성하고 강화할 수 있고, 능력에 따라 옷이 달라집니다.</p>
+<p>설계를 확인하려고 불꽃과 얼음 아이템을 줍고 합치는 시험판을 해 봤습니다. 합성하면 옷이 바뀌는 것까지는 됐고, 합성하는 순간에 임팩트가 더 있으면 좋겠다고 생각했습니다.</p>
+
+<h2 id="atom">불이 붙으려면 무엇이 필요한가</h2>
+<p>떠올린 것은 원자가 진짜로 합쳐지는 장면이었습니다. 그러면 재료도 원자여야 합니다. 불은 산소와 탄소나 수소 같은 탈 물질이 있어야 붙고, 물은 수소 두 개와 산소 하나입니다.</p>
+<p>그래서 몬스터가 떨어뜨리는 것을 능력에서 원소로 바꿨습니다.</p>
+<figure><div class="fig"><p class="ft">줍는 것이 완성된 능력에서 재료로 바뀌었습니다</p>
+<div class="pair two2"><div class="h">처음 설계</div><div class="h">바꾼 설계</div>
+<div>불 아이템을 줍는다</div><div><b>탄소 1개와 산소 2개를 모은다</b></div>
+<div>주우면 바로 능력이 생긴다</div><div><b>원소가 맞아야 능력이 된다</b></div>
+<div>아이템 두 개를 합친다</div><div><b>원자가 부딪혀 분자 모양이 된다</b></div>
+</div></div><figcaption>그림 2. 처음 설계와 바꾼 설계의 차이입니다.</figcaption></figure>
+
+<h2 id="try">직접 합성해 보기</h2>
+<p>아래에서 원소를 눌러 모으면 지금 만들 수 있는 능력에 불이 들어옵니다. 게임에서는 몬스터를 잡아서 모읍니다.</p>
+<figure><div class="fig lab-a" id="lab"><p class="ft" id="lab-t">원소를 눌러 모아 보세요</p>
+<div class="pick"><button type="button" data-a="H"><b>H</b>수소 <span>0</span></button><button type="button" data-a="O"><b>O</b>산소 <span>0</span></button><button type="button" data-a="C"><b>C</b>탄소 <span>0</span></button><button type="button" data-a="N"><b>N</b>질소 <span>0</span></button></div>
+<div class="make"><button type="button" data-m="물" disabled>물 <span>0</span></button><button type="button" data-m="불꽃" disabled>불꽃 <span>0</span></button><button type="button" data-m="얼음" disabled>얼음 <span>0</span></button><button type="button" data-m="증기 폭발" disabled>증기 폭발 <span>0</span></button></div>
+</div><figcaption>그림 3. 설명을 위해 이 글에 만든 작은 합성대입니다. 게임 화면은 아닙니다.</figcaption></figure>
+<script>
+{
+  const have = {};
+  const recipes = { '물': { H: 2, O: 1 }, '불꽃': { C: 1, O: 2 }, '얼음': { '물': 1, N: 2 }, '증기 폭발': { '물': 1, '불꽃': 1 } };
+  const lab = document.getElementById('lab');
+  const picks = [...lab.querySelectorAll('[data-a]')];
+  const makes = [...lab.querySelectorAll('[data-m]')];
+  const can = (name) => Object.entries(recipes[name]).every(([k, n]) => (have[k] ?? 0) >= n);
+  const draw = () => {
+    for (const b of picks) b.querySelector('span').textContent = have[b.dataset.a] ?? 0;
+    for (const b of makes) {
+      b.querySelector('span').textContent = have[b.dataset.m] ?? 0;
+      b.disabled = !can(b.dataset.m);
+    }
+  };
+  for (const b of picks) b.addEventListener('click', () => {
+    have[b.dataset.a] = (have[b.dataset.a] ?? 0) + 1;
+    draw();
+    const ready = makes.filter((m) => !m.disabled).map((m) => m.dataset.m);
+    document.getElementById('lab-t').textContent = ready.length ? '만들 수 있는 능력: ' + ready.join(', ') : '원소를 더 모아 보세요';
+  });
+  for (const b of makes) b.addEventListener('click', () => {
+    const name = b.dataset.m;
+    for (const [k, n] of Object.entries(recipes[name])) have[k] -= n;
+    have[name] = (have[name] ?? 0) + 1;
+    draw();
+    document.getElementById('lab-t').textContent = name + ', 레벨 ' + have[name];
+  });
+}
+</script>
+<p>물만 실제 화학식 그대로이고 나머지는 게임 규칙으로 정했습니다. 탄소 하나에 산소 둘이 붙은 이산화탄소는 원래 불을 끄는 기체입니다. 게임에서는 탄소가 산소를 만나 타는 순간을 불꽃으로 봤습니다. 얼음에도 원래 질소는 들어가지 않습니다.</p>
+
+<h2 id="oxygen">산소가 가장 많이 든다</h2>
+<p>조합을 정하고 능력마다 원소가 몇 개 드는지 세어 봤습니다. 물은 3개, 불꽃은 3개, 얼음은 5개, 증기 폭발은 6개입니다. 네 능력을 하나씩 만들면 모두 17개이고, 그중 7개가 산소입니다.</p>
+<figure><div class="fig"><p class="ft">네 능력을 하나씩 만들 때 드는 원소</p>
+<div class="row" style="margin-top:0"><div class="l"><span>산소</span><b>7개</b></div><div class="bar"><i class="m" style="width:100%"></i></div></div>
+<div class="row"><div class="l"><span>수소</span><b>6개</b></div><div class="bar"><i style="width:85.7%"></i></div></div>
+<div class="row"><div class="l"><span>탄소</span><b>2개</b></div><div class="bar"><i style="width:28.6%"></i></div></div>
+<div class="row"><div class="l"><span>질소</span><b>2개</b></div><div class="bar"><i style="width:28.6%"></i></div></div>
+</div><figcaption>그림 4. 얼음과 증기 폭발에 들어가는 물과 불꽃도 원소로 풀어서 셌습니다.</figcaption></figure>
+<p>원소가 똑같은 비율로 떨어지면 산소가 먼저 모자라고 질소는 남습니다. 몬스터마다 무엇을 얼마나 떨어뜨릴지 정할 때 이 숫자를 기준으로 삼을 수 있습니다.</p>
+
+<h2 id="scene">합성하는 동안 시간을 늦췄다</h2>
+<p>합성을 시작하면 시간이 느려집니다. 원자가 캐릭터의 머리 위를 돌다가 서로 부딪히고, 분자 모양으로 붙습니다. 합성이 끝나면 옷과 머리 장식이 능력에 맞게 바뀝니다.</p>
+<figure><div class="fig"><p class="ft">합성 장면의 순서</p>
+<div class="vt"><div><b>늦추기</b><span>주변의 시간이 느려진다</span></div><div><b>돌기</b><span>모은 원자가 머리 위를 돈다</span></div><div class="on"><b>부딪히기</b><span>원자가 붙어 분자 모양이 된다</span></div><div><b>바뀌기</b><span>옷과 머리 장식이 달라진다</span></div></div>
+</div><figcaption>그림 5. 처음 만드는 능력은 2초쯤, 다음부터는 1초쯤 보여줍니다.</figcaption></figure>
+<p>장면의 길이는 둘로 나눴습니다. 처음 만든 능력은 천천히 보여 주고, 같은 능력을 다시 만들 때는 짧게 지나갑니다. 다시 만든 능력은 레벨이 오릅니다.</p>
+
+<h2 id="next">아직 정하지 않은 것</h2>
+<table><thead><tr><th>남은 것</th><th>내용</th></tr></thead><tbody>
+<tr><td>장비</td><td>방어구와 액세서리를 넣을 생각입니다. 액세서리는 옆에서 함께 공격하는 역할로 두려고 합니다.</td></tr>
+<tr><td>무기 강화</td><td>레벨이 오를 때 무엇이 얼마나 강해질지 정해야 합니다.</td></tr>
+<tr><td>시나리오</td><td>아직 초안 전입니다. 초안이 잡히면 장면과 등장인물을 정합니다.</td></tr></tbody></table>
+<p>능력을 얻으려면 먼저 몬스터를 잡아야 합니다. <a href="/posts/game-02-combat/">2편</a>에는 망치로 싸우는 방법을 어떻게 정했는지 적었습니다.</p>

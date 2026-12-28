@@ -1,4 +1,5 @@
 ---
+series: money
 title: 주식 분석 시스템을 기획하고 만들었습니다
 description: 아이디어에서 시작해 서버, 데이터, 모델, 화면까지 만든 1년의 기록입니다.
 order: 1

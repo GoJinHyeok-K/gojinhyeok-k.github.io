@@ -179,3 +179,21 @@ td:first-child{width:42%}
 .simd.pr i.g{background:var(--base)}
 .key i.t{background:var(--track)}
 @media(max-width:700px){.simd.pr{gap:3px}.rg>div{grid-template-columns:76px 1fr;gap:12px;font-size:15px}}
+
+/* 게임 글의 그림 */
+.mol{display:block;width:100%;height:auto;margin-bottom:12px}
+.mol text{font:700 14px/1 "Pretendard Variable",sans-serif;text-anchor:middle}
+.card .mol+h4{margin:0;font-size:19px;font-weight:800;color:var(--ink)}.article .card .mol~p{margin:0;font-size:15px;line-height:1.6;color:var(--sub)}
+.keys{display:flex;gap:6px}
+.keys i{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;font-style:normal;font-size:15px;font-weight:700;background:var(--track)}
+.keys .r{background:#1f56d8;color:#fff}
+.cmb div{display:grid;grid-template-columns:232px 1fr 1fr;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.cmb div:first-child{border-top:0;padding-top:0}.cmb div>span:last-child{color:var(--sub)}
+.pick,.make{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.make{margin-top:12px}
+.lab-a button{min-height:56px;padding:10px 6px;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:600 16px/1.4 inherit;font-family:inherit;cursor:pointer}
+.lab-a button b{color:var(--me);margin-right:4px}.lab-a button span{font-variant-numeric:tabular-nums;color:var(--sub);margin-left:4px}
+.lab-a .make button{background:var(--me);color:var(--bg)}.lab-a .make button span{color:inherit}
+.lab-a .make button:disabled{background:var(--track);color:var(--sub);cursor:default}
+.simb button:disabled{background:var(--track);color:var(--sub);cursor:default;filter:none}
+@media(max-width:700px){.cmb div{grid-template-columns:1fr auto;gap:6px 12px}.cmb .keys{grid-column:1/-1}.pick,.make{grid-template-columns:1fr 1fr}}
+.article table+p{margin-top:28px}

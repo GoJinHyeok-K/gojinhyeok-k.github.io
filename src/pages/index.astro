@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { BLOG, getPosts, readMinutes } from '../lib/posts';
-import { log } from '../data/log';
+import PostList from '../components/PostList.astro';
+import { BLOG, getPosts } from '../lib/posts';
+import { getLog } from '../data/log';
 
-const posts = await getPosts();
+const posts = await getPosts('money');
+const log = getLog('money');
 const latest = posts[posts.length - 1];
-const rest = posts.slice(0, -1);
 const recent = log.slice(-5).toReversed();
 const short = (date: string) => date.split('-').slice(1).map(Number).join('월 ') + '일';
 const nb = (s: string) => s.replaceAll('Q-Engine', '<span class="nb">Q-Engine</span>');
@@ -43,7 +44,7 @@ const projects = [
   },
 ];
 ---
-<Base title={BLOG} description="주식 분석 시스템 stock-ai와 새로 만드는 Q-Engine의 구조, 검증, 설계를 적는 개발 일지입니다." og={latest.data.og}>
+<Base series="money" title={BLOG} description="주식 분석 시스템 stock-ai와 새로 만드는 Q-Engine의 구조, 검증, 설계를 적는 개발 일지입니다." og={latest.data.og}>
   <main id="main">
     <section class="intro wrap">
       <h1>실무 경험밖에 없는<br />개발자의 개인 프로젝트 일지</h1>
@@ -51,27 +52,7 @@ const projects = [
     </section>
 
     <section class="wrap" id="posts">
-      <a class="lead" href={`/posts/${latest.id}/`}>
-        <img src={latest.data.cover} alt="" width="1200" height="750" />
-        <div>
-          <p class="meta"><b>최근 글</b><span>{latest.data.period}</span><span>{readMinutes(latest)}분 읽기</span></p>
-          <h2>{latest.data.title}</h2>
-          <p set:html={nb(latest.data.description)} />
-          <p class="tags">{latest.data.tags.map((t) => <span>{t}</span>)}</p>
-        </div>
-      </a>
-
-      <h2 class="sec">여기까지 온 과정</h2>
-      <div class="cards">
-        {rest.map((p) => (
-          <a class="post" href={`/posts/${p.id}/`}>
-            <img src={p.data.cover} alt="" width="1200" height="750" loading="lazy" />
-            <p class="meta"><b>{p.data.order}편</b><span>{p.data.period}</span><span>{readMinutes(p)}분 읽기</span></p>
-            <h3>{p.data.title}</h3>
-            <p set:html={nb(p.data.description)} />
-          </a>
-        ))}
-      </div>
+      <PostList posts={posts} />
     </section>
 
     <section class="wrap recent">

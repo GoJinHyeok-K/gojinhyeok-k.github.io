@@ -1,0 +1,35 @@
+---
+// 탭 첫 화면의 글 목록. 최근 글은 크게, 나머지는 카드로
+import { readMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const latest = posts[posts.length - 1];
+const rest = posts.slice(0, -1);
+const nb = (s: string) => s.replaceAll('Q-Engine', '<span class="nb">Q-Engine</span>');
+---
+<a class="lead" href={`/posts/${latest.id}/`}>
+  <img src={latest.data.cover} alt="" width="1200" height="750" />
+  <div>
+    <p class="meta"><b>최근 글</b><span>{latest.data.period}</span><span>{readMinutes(latest)}분 읽기</span></p>
+    <h2>{latest.data.title}</h2>
+    <p set:html={nb(latest.data.description)} />
+    <p class="tags">{latest.data.tags.map((t) => <span>{t}</span>)}</p>
+  </div>
+</a>
+
+{rest.length > 0 && (
+  <h2 class="sec">여기까지 온 과정</h2>
+  <div class="cards">
+    {rest.map((p) => (
+      <a class="post" href={`/posts/${p.id}/`}>
+        <img src={p.data.cover} alt="" width="1200" height="750" loading="lazy" />
+        <p class="meta"><b>{p.data.order}편</b><span>{p.data.period}</span><span>{readMinutes(p)}분 읽기</span></p>
+        <h3>{p.data.title}</h3>
+        <p set:html={nb(p.data.description)} />
+      </a>
+    ))}
+  </div>
+)}

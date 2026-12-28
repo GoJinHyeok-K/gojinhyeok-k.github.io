@@ -1,11 +1,14 @@
+import type { Series } from '../lib/posts';
+
 // 날짜별 일지. 커밋과 작업 기록으로 확인한 날짜만 적음. 새 일은 맨 아래에 추가
 export interface Entry {
   date: string; // YYYY-MM-DD
   text: string;
+  series?: Series; // 비우면 수익화
   link?: string; // 자세히 적은 글의 위치
 }
 
-export const log: Entry[] = [
+const all: Entry[] = [
   { date: '2025-12-10', text: 'AI가 종목을 고르게 하면 어떨까 하는 생각으로 주식 프로젝트를 시작했습니다.', link: '/posts/01-why-stock/' },
   { date: '2026-01-06', text: '어떤 기술로 만들지 정하기 시작했습니다. Go와 Python이 후보에 올랐습니다.', link: '/posts/01-why-stock/#study' },
   { date: '2026-01-11', text: '개발에 쓸 우분투를 가상 머신에 설치했습니다.' },
@@ -35,8 +38,10 @@ export const log: Entry[] = [
   { date: '2026-12-24', text: '이 블로그를 열었습니다.' },
 ];
 
+export const getLog = (series: Series): Entry[] => all.filter((e) => (e.series ?? 'money') === series);
+
 // 달마다 묶은 일지. 최근 달과 최근 날짜가 위로 옴
-export const months = (): { name: string; days: { day: string; entry: Entry }[] }[] => {
+export const months = (log: Entry[]): { name: string; days: { day: string; entry: Entry }[] }[] => {
   const map = new Map<string, { day: string; entry: Entry }[]>();
   for (const entry of log.toReversed()) {
     const [year, month, day] = entry.date.split('-').map(Number);

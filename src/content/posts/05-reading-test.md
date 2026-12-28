@@ -1,4 +1,5 @@
 ---
+series: money
 title: AI의 판단을 실적 발표 498건으로 검증했습니다
 description: 합격선을 먼저 정하고, 점수를 대조하고, 단순한 방법과 비교한 검증 과정입니다.
 order: 5

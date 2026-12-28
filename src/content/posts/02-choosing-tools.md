@@ -1,4 +1,5 @@
 ---
+series: money
 title: 로그인은 Spring, 조회는 Go, 예측은 Python으로 나눴습니다
 description: Java 개발자가 서버를 나눈 기준과 인증, 데이터 접근을 만든 방법입니다.
 order: 2

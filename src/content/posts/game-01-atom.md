@@ -73,7 +73,7 @@ og: /posts/game-01-atom/og.png
   });
 }
 </script>
-<p>물만 실제 화학식 그대로이고 나머지는 게임 규칙으로 정했습니다. 탄소 하나에 산소 둘이 붙은 이산화탄소는 원래 불을 끄는 기체입니다. 게임에서는 탄소가 산소를 만나 타는 순간을 불꽃으로 봤습니다. 얼음은 물에 차가운 액체 질소를 더해 얼린다는 규칙입니다.</p>
+<p>물만 실제 화학식 그대로이고 나머지는 게임 규칙으로 정했습니다. 탄소 하나에 산소 둘이 붙은 이산화탄소는 원래 불을 끄는 기체입니다. 게임에서는 탄소가 산소를 만나 타면서 이산화탄소와 불꽃이 함께 나오고, 그 불꽃을 능력으로 씁니다. 얼음은 물에 차가운 액체 질소를 더해 얼린다는 규칙입니다.</p>
 
 <h2 id="oxygen">산소가 가장 많이 든다</h2>
 <p>조합을 정하고 능력마다 원소가 몇 개 드는지 세어 봤습니다. 물은 3개, 불꽃은 3개, 얼음은 5개, 증기 폭발은 6개입니다. 네 능력을 하나씩 만들면 모두 17개이고, 그중 7개가 산소입니다.</p>
@@ -95,12 +95,12 @@ og: /posts/game-01-atom/og.png
 
 <h2 id="scene">합성하는 동안 시간을 늦췄다</h2>
 <p>합성을 시작하면 시간이 느려집니다. 원자가 캐릭터의 머리 위를 돌다가 서로 부딪히고, 분자 모양으로 붙습니다. 합성이 끝나면 옷과 머리 장식이 능력에 맞게 바뀝니다.</p>
-<figure><img class="shot" src="/posts/game-01-atom/water.webp" width="1600" height="900" alt="머리 위에 물 분자가 떠 있고 화면 아래에 H + H + O = H2O 라고 적힌 합성 장면"><figcaption>그림 8. 물을 합성하는 시험판 화면입니다. 머리 위에 물 분자가 뜨고 옷이 파랗게 바뀌었습니다. 왼쪽 위에는 모은 원소와 조합 네 가지가 나옵니다.</figcaption></figure>
+<figure><div class="two"><img class="shot" src="/posts/game-01-atom/fire-orbit.webp" width="1600" height="900" alt="탄소 하나와 산소 둘이 캐릭터 둘레를 도는 화면"><img class="shot" src="/posts/game-01-atom/fire-done.webp" width="1600" height="900" alt="원자가 붙어 이산화탄소 모양이 되고 캐릭터가 불꽃 옷으로 바뀐 화면"></div><figcaption>그림 8. 불꽃을 합성하는 순간입니다. 탄소 하나와 산소 둘이 돌다가 붙고, 옷이 불꽃 모양으로 바뀝니다. 앞의 시험판과는 버전이 달라 배경과 캐릭터의 생김새가 다릅니다.</figcaption></figure>
 <figure><div class="fig"><p class="ft">합성 장면의 순서</p>
 <div class="vt"><div><b>늦추기</b><span>주변의 시간이 느려진다</span></div><div><b>돌기</b><span>모은 원자가 머리 위를 돈다</span></div><div class="on"><b>부딪히기</b><span>원자가 붙어 분자 모양이 된다</span></div><div><b>바뀌기</b><span>옷과 머리 장식이 달라진다</span></div></div>
 </div><figcaption>그림 9. 처음 만드는 능력은 2초쯤, 다음부터는 1초쯤 보여줍니다.</figcaption></figure>
 <p>장면의 길이는 둘로 나눴습니다. 처음 만든 능력은 천천히 보여 주고, 같은 능력을 다시 만들 때는 짧게 지나갑니다. 다시 만든 능력은 레벨이 오릅니다.</p>
-<figure><img class="shot" src="/posts/game-01-atom/ice.webp" width="1600" height="900" alt="머리 위에 여섯 개의 물 분자가 고리로 이어진 얼음 합성 장면"><figcaption>그림 10. 얼음은 물 분자가 고리로 이어진 모양으로 나타냈습니다.</figcaption></figure>
+<figure><img class="shot" src="/posts/game-01-atom/steam.webp" width="1600" height="900" alt="물 분자 다섯 개가 흩어지고 캐릭터가 분홍색 옷으로 바뀐 증기 폭발 합성 화면"><figcaption>그림 10. 증기 폭발은 물이 불의 열을 받아 수증기가 되는 것으로 정했습니다. 물 분자가 사방으로 흩어집니다.</figcaption></figure>
 
 <h2 id="next">아직 정하지 않은 것</h2>
 <table><thead><tr><th>남은 것</th><th>내용</th></tr></thead><tbody>

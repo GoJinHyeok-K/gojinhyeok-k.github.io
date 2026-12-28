@@ -30,18 +30,20 @@ og: /posts/game-02-combat/og.png
 <h2 id="combo">오른쪽 클릭을 마무리로 썼다</h2>
 <p>다음으로 오른쪽 클릭에 마무리 역할을 맡겼습니다. 왼쪽으로 이어 가다가 원하는 때에 오른쪽을 눌러 끝냅니다. 외울 것은 왼쪽을 몇 번 쳤는지뿐입니다.</p>
 <p>잘 치면 보상도 따릅니다. 왼쪽 공격이 맞는 순간에 오른쪽을 누르면 1.5배로 들어가고, 콤보가 쌓이면 공격력이 최대 60%까지 오릅니다.</p>
-<figure><img class="shot" src="/posts/game-02-combat/combo.webp" width="1600" height="900" alt="15콤보와 공격력 30퍼센트 증가가 표시된 전투 화면"><figcaption>그림 3. 난타로 15콤보를 이어 간 시험판 화면입니다. 이때 공격력은 30% 올라 있습니다. 캐릭터는 아직 기본 도형입니다.</figcaption></figure>
+<figure><img class="shot" src="/posts/game-02-combat/combo.webp" width="1600" height="900" alt="15콤보와 공격력 30퍼센트 증가가 표시된 전투 화면"><figcaption>그림 3. 난타로 15콤보를 이어 간 초기 시험판 화면입니다. 이때 공격력은 30% 올라 있습니다. 뒤에 나오는 화면과는 버전이 다릅니다.</figcaption></figure>
 
 
 <h2 id="air">띄운 다음에도 이어지게 했다</h2>
 <p>띄운 적을 따라 올라가서 더 칠 수 있게 설계했습니다.</p>
+<figure><div class="two"><img class="shot" src="/posts/game-02-combat/launch.webp" width="1600" height="900" alt="왼쪽과 오른쪽 클릭으로 적을 띄운 화면. 정타 띄우기라고 표시됨"><img class="shot" src="/posts/game-02-combat/air.webp" width="1600" height="900" alt="캐릭터가 공중으로 따라 올라가 적을 치는 화면. 추격이라고 표시됨"></div><figcaption>그림 4. 적을 띄운 순간과 공중에서 이어 치는 순간입니다. 콤보는 2에서 5로 늘었습니다.</figcaption></figure>
 <figure><div class="fig"><p class="ft">공중 연계는 네 단계입니다</p>
 <div class="vt"><div><b>띄우기</b><span>좌, 우로 적을 올린다</span></div><div><b>쫓아가기</b><span>점프로 따라 오른다</span></div><div><b>더 치기</b><span>공중에서 좌, 우로 한 번 더 띄운다</span></div><div class="on"><b>내리꽂기</b><span>좌를 세 번 치고 우로 바닥에 꽂는다</span></div></div>
-</div><figcaption>그림 4. 내리꽂으면 떨어진 자리 주변의 적도 함께 맞습니다.</figcaption></figure>
+</div><figcaption>그림 5. 내리꽂으면 떨어진 자리 주변의 적도 함께 맞습니다.</figcaption></figure>
 
 <h2 id="parry">받아치는 방법을 넣었다</h2>
 <p>콤보를 넣고 나니 적의 공격도 받아칠 수 있으면 좋겠다고 생각했습니다. 그래서 패링을 제안했습니다.</p>
-<p>적은 공격하기 전에 노랗게 빛납니다. 이때 콤보의 첫 공격을 맞히면 적이 1.8초 동안 멈추고, 그 한 대는 2배로 들어갑니다. 버튼을 새로 만들지 않고 원래 쓰던 공격으로 받아치게 했습니다.</p>
+<p>적은 공격하기 전에 노랗게 빛납니다. 빛나는 0.28초 안에 콤보의 첫 공격을 맞히면 적이 1.8초 동안 멈추고, 그 한 대는 2배로 들어갑니다. 버튼을 새로 만들지 않고 원래 쓰던 공격으로 받아치게 했습니다.</p>
+<figure><div class="two"><img class="shot" src="/posts/game-02-combat/parry-ready.webp" width="1600" height="900" alt="돌진하는 적이 노랗게 빛나는 화면"><img class="shot" src="/posts/game-02-combat/parry-hit.webp" width="1600" height="900" alt="패링에 성공해 적 위에 기절이라고 표시된 화면"></div><figcaption>그림 6. 첫 화면은 적이 노랗게 빛나는 순간, 다음 화면은 패링에 성공해 적이 기절한 순간입니다.</figcaption></figure>
 <p>오른쪽을 길게 눌러 힘을 모으는 공격도 더했습니다. 3단계까지 모이고, 모으다가 맞으면 취소됩니다. 받아칠지, 피할지, 맞기 전에 모아서 칠지를 고르게 됩니다.</p>
 
 <h2 id="foe">적마다 공격을 다르게 했다</h2>
@@ -51,12 +53,12 @@ og: /posts/game-02-combat/og.png
 <tr><td>돌진하는 적</td><td>빠르게 달려듭니다. 피하거나 패링합니다.</td></tr>
 <tr><td>돌 던지는 적</td><td>멀리서 돌을 던집니다. 날아오는 돌을 되받아칠 수 있습니다.</td></tr></tbody></table>
 <p>마지막에는 보스가 나옵니다. 이름은 돌머리 대왕입니다. 뛰어서 내려찍고, 연달아 돌진하고, 돌을 던집니다.</p>
-<figure><img class="shot" src="/posts/game-02-combat/boss.webp" width="1600" height="900" alt="망치를 든 캐릭터가 왕관을 쓴 큰 돌 보스와 마주 선 화면"><figcaption>그림 5. 시험판의 돌머리 대왕입니다. 힘을 모아 친 공격이 165로 들어갔습니다.</figcaption></figure>
+<figure><img class="shot" src="/posts/game-02-combat/boss.webp" width="1600" height="900" alt="망치를 든 캐릭터가 왕관을 쓴 큰 돌 보스와 마주 선 화면"><figcaption>그림 7. 초기 시험판의 돌머리 대왕입니다. 힘을 모아 친 공격이 165로 들어갔습니다.</figcaption></figure>
 
 <figure><div class="fig"><p class="ft">보스에게는 줄이 두 개 있습니다</p>
 <div class="row" style="margin-top:0"><div class="l"><span>체력</span><b>반 남으면 부하를 부름</b></div><div class="bar"><i class="m" style="width:50%"></i></div></div>
 <div class="row"><div class="l"><span>노란 줄</span><b>다 깎으면 쓰러짐</b></div><div class="bar"><i style="width:30%;background:#e0a100"></i></div></div>
-</div><figcaption>그림 6. 줄의 길이는 설명을 위해 그린 것입니다. 쓰러져 있는 동안에는 공격이 1.5배로 들어갑니다.</figcaption></figure>
+</div><figcaption>그림 8. 줄의 길이는 설명을 위해 그린 것입니다. 쓰러져 있는 동안에는 공격이 1.5배로 들어갑니다.</figcaption></figure>
 <p>돌진을 패링하면 노란 줄이 많이 깎입니다. 앞에서 만난 적에게 쓰던 방법이 보스에게도 통합니다.</p>
 
 <h2 id="next">다음은 다른 무기</h2>
@@ -66,4 +68,5 @@ og: /posts/game-02-combat/og.png
 <h3 id="terms">설계 기준</h3>
 <div class="note"><ul>
 <li>2026년 12월에 정한 값입니다. 시험하면서 바뀔 수 있습니다.</li>
+<li>띄우기, 공중 연계, 패링 화면은 적을 세워 두고 순간을 맞춰 찍었습니다.</li>
 <li>기획은 제가 맡고, 개발은 AI 클로드가 Godot 4.8로 합니다.</li></ul></div>

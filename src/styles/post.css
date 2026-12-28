@@ -197,3 +197,4 @@ td:first-child{width:42%}
 .simb button:disabled{background:var(--track);color:var(--sub);cursor:default;filter:none}
 @media(max-width:700px){.cmb div{grid-template-columns:1fr auto;gap:6px 12px}.cmb .keys{grid-column:1/-1}.pick,.make{grid-template-columns:1fr 1fr}}
 .article table+p{margin-top:28px}
+.two>.zb,.two>.shot{align-self:start}

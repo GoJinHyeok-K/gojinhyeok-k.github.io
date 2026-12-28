@@ -73,6 +73,8 @@ og: /posts/game-03-capsule/og.png
 }
 </script>
 <p>평균이 같아서 어느 쪽을 골라도 틀린 선택은 아닙니다. 안전하게 받을지, 크게 걸지는 그때 상황에 달려 있습니다.</p>
+<p>실제 화면에서는 이렇게 보입니다. 이동 속도 6%를 뽑아서 걸었을 때 이기면 12%가 되고, 지면 그대로 사라집니다.</p>
+<figure><div class="two"><img class="shot" src="/posts/game-03-capsule/double.webp" width="1600" height="900" alt="이동 속도가 12퍼센트로 두 배가 된 화면"><img class="shot" src="/posts/game-03-capsule/bust.webp" width="1600" height="900" alt="꽝이라고 표시된 화면"></div><figcaption>그림 6. 첫 화면이 이겼을 때, 다음 화면이 졌을 때입니다. 두 결과를 보여 주려고 하나씩 골라 찍었습니다.</figcaption></figure>
 
 <h2 id="limit">8배에서 멈추게 했다</h2>
 <p>걸 수 있는 횟수는 세 번, 8배까지로 정했습니다. 한 번을 더 허용해 16배까지 가면 남을 확률은 6.25%입니다. 100명이 걸면 여섯 명 정도만 남습니다.</p>
@@ -80,12 +82,13 @@ og: /posts/game-03-capsule/og.png
 
 <h2 id="feel">뽑는 장면을 다시 만들었다</h2>
 <p>규칙 다음은 장면이었습니다. 시험판을 해 보고 세 가지를 고쳐 달라고 했습니다. 내려올 때의 임팩트가 약했고, 기계 옆에 뽑는 캐릭터가 없었고, 움직임이 부드럽게 이어지지 않았습니다.</p>
-<figure><img class="shot" src="/posts/game-03-capsule/landing.webp" width="1600" height="900" alt="바닥에 내리꽂힌 캡슐 기계 옆에 망치를 든 캐릭터가 서 있고 바닥이 갈라진 화면"><figcaption>그림 6. 고친 장면입니다. 기계가 위에서 내리꽂히면서 바닥이 갈라지고, 옆에 캐릭터가 서 있습니다.</figcaption></figure>
+<p>지금은 기계가 위에서 내리꽂히면서 바닥이 갈라지고, 캐릭터가 망치로 캡슐을 깨서 보상을 꺼냅니다.</p>
+<figure><img class="shot" src="/posts/game-03-capsule/smash.webp" width="1600" height="900" alt="캐릭터가 망치로 캡슐을 깨자 빛기둥이 솟고 이동 속도 6퍼센트가 나온 화면"><figcaption>그림 7. 망치로 캡슐을 깬 순간입니다. 첫 뽑기 화면과는 버전이 다릅니다.</figcaption></figure>
 <p>화면이 끊기던 문제도 함께 고쳤습니다. 성능이 낮은 내장 그래픽에서 한 장면을 그리는 데 평균 약 26ms가 걸리던 것이 약 3.5ms로 줄었습니다.</p>
 <figure><div class="fig"><p class="ft">한 장면을 그리는 시간이 7분의 1로 줄었습니다</p>
 <div class="row" style="margin-top:0"><div class="l"><span>고치기 전</span><b>약 26ms</b></div><div class="bar"><i style="width:100%"></i></div></div>
 <div class="row"><div class="l"><span>고친 뒤</span><b>약 3.5ms</b></div><div class="bar"><i class="m" style="width:13.5%"></i></div></div>
-</div><figcaption>그림 7. 내장 그래픽에서 잰 평균입니다. 막대가 짧을수록 화면이 부드럽습니다.</figcaption></figure>
+</div><figcaption>그림 8. 내장 그래픽에서 잰 평균입니다. 막대가 짧을수록 화면이 부드럽습니다.</figcaption></figure>
 <p>다음은 시나리오입니다. 초안이 정해지면 이어서 적겠습니다.</p>
 
 <h3 id="terms">계산 조건</h3>

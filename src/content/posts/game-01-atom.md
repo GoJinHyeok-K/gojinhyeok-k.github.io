@@ -21,7 +21,11 @@ og: /posts/game-01-atom/og.png
 
 <h2 id="first">처음에는 불과 얼음을 그대로 주웠다</h2>
 <p>첫 구상은 단순했습니다. 몬스터를 잡으면 아이템이 떨어지고, 그 아이템에서 능력을 가져옵니다. 능력은 합성하고 강화할 수 있고, 능력에 따라 옷이 달라집니다.</p>
+<figure><img class="shot" src="/posts/game-01-atom/items.webp" width="1600" height="900" alt="바닥에 떨어진 파란 얼음 아이템과 주황 불꽃 아이템 사이에 망치를 든 캐릭터가 서 있는 화면"><figcaption>그림 2. 원소로 바꾸기 전 시험판입니다. 왼쪽 파란 것이 얼음, 오른쪽 주황 것이 불꽃 아이템입니다.</figcaption></figure>
+
 <p>설계를 확인하려고 불꽃과 얼음 아이템을 줍고 합치는 시험판을 해 봤습니다. 합성하면 옷이 바뀌는 것까지는 됐고, 합성하는 순간에 임팩트가 더 있으면 좋겠다고 생각했습니다.</p>
+<figure><img class="shot" src="/posts/game-01-atom/clothes.webp" width="1600" height="900" alt="증기 폭발을 합성해 옷과 머리 장식이 분홍색으로 바뀐 캐릭터"><figcaption>그림 3. 같은 시험판에서 증기 폭발을 합성한 뒤입니다. 옷과 머리 장식이 분홍색으로 바뀌었습니다.</figcaption></figure>
+
 
 <h2 id="atom">불이 붙으려면 무엇이 필요한가</h2>
 <p>떠올린 것은 원자가 진짜로 합쳐지는 장면이었습니다. 그러면 재료도 원자여야 합니다. 불은 산소와 탄소나 수소 같은 탈 물질이 있어야 붙고, 물은 수소 두 개와 산소 하나입니다.</p>
@@ -31,14 +35,14 @@ og: /posts/game-01-atom/og.png
 <div>불 아이템을 줍는다</div><div><b>탄소 1개와 산소 2개를 모은다</b></div>
 <div>주우면 바로 능력이 생긴다</div><div><b>원소가 맞아야 능력이 된다</b></div>
 <div>아이템 두 개를 합친다</div><div><b>원자가 부딪혀 분자 모양이 된다</b></div>
-</div></div><figcaption>그림 2. 처음 설계와 바꾼 설계의 차이입니다.</figcaption></figure>
+</div></div><figcaption>그림 4. 처음 설계와 바꾼 설계의 차이입니다.</figcaption></figure>
 
 <h2 id="try">직접 합성해 보기</h2>
 <p>아래에서 원소를 눌러 모으면 지금 만들 수 있는 능력에 불이 들어옵니다. 게임에서는 몬스터를 잡아서 모읍니다.</p>
 <figure><div class="fig lab-a" id="lab"><p class="ft" id="lab-t">원소를 눌러 모아 보세요</p>
 <div class="pick"><button type="button" data-a="H"><b>H</b>수소 <span>0</span></button><button type="button" data-a="O"><b>O</b>산소 <span>0</span></button><button type="button" data-a="C"><b>C</b>탄소 <span>0</span></button><button type="button" data-a="N"><b>N</b>질소 <span>0</span></button></div>
 <div class="make"><button type="button" data-m="물" disabled>물 <span>0</span></button><button type="button" data-m="불꽃" disabled>불꽃 <span>0</span></button><button type="button" data-m="얼음" disabled>얼음 <span>0</span></button><button type="button" data-m="증기 폭발" disabled>증기 폭발 <span>0</span></button></div>
-</div><figcaption>그림 3. 설명을 위해 이 글에 만든 작은 합성대입니다. 게임 화면은 아닙니다.</figcaption></figure>
+</div><figcaption>그림 5. 설명을 위해 이 글에 만든 작은 합성대입니다. 게임 화면은 아닙니다.</figcaption></figure>
 <script>
 {
   const have = {};
@@ -69,7 +73,7 @@ og: /posts/game-01-atom/og.png
   });
 }
 </script>
-<p>물만 실제 화학식 그대로이고 나머지는 게임 규칙으로 정했습니다. 탄소 하나에 산소 둘이 붙은 이산화탄소는 원래 불을 끄는 기체입니다. 게임에서는 탄소가 산소를 만나 타는 순간을 불꽃으로 봤습니다. 얼음에도 원래 질소는 들어가지 않습니다.</p>
+<p>물만 실제 화학식 그대로이고 나머지는 게임 규칙으로 정했습니다. 탄소 하나에 산소 둘이 붙은 이산화탄소는 원래 불을 끄는 기체입니다. 게임에서는 탄소가 산소를 만나 타는 순간을 불꽃으로 봤습니다. 얼음은 물에 차가운 액체 질소를 더해 얼린다는 규칙입니다.</p>
 
 <h2 id="oxygen">산소가 가장 많이 든다</h2>
 <p>조합을 정하고 능력마다 원소가 몇 개 드는지 세어 봤습니다. 물은 3개, 불꽃은 3개, 얼음은 5개, 증기 폭발은 6개입니다. 네 능력을 하나씩 만들면 모두 17개이고, 그중 7개가 산소입니다.</p>
@@ -78,15 +82,25 @@ og: /posts/game-01-atom/og.png
 <div class="row"><div class="l"><span>수소</span><b>6개</b></div><div class="bar"><i style="width:85.7%"></i></div></div>
 <div class="row"><div class="l"><span>탄소</span><b>2개</b></div><div class="bar"><i style="width:28.6%"></i></div></div>
 <div class="row"><div class="l"><span>질소</span><b>2개</b></div><div class="bar"><i style="width:28.6%"></i></div></div>
-</div><figcaption>그림 4. 얼음과 증기 폭발에 들어가는 물과 불꽃도 원소로 풀어서 셌습니다.</figcaption></figure>
-<p>원소가 똑같은 비율로 떨어지면 산소가 먼저 모자라고 질소는 남습니다. 몬스터마다 무엇을 얼마나 떨어뜨릴지 정할 때 이 숫자를 기준으로 삼을 수 있습니다.</p>
+</div><figcaption>그림 6. 얼음과 증기 폭발에 들어가는 물과 불꽃도 원소로 풀어서 셌습니다.</figcaption></figure>
+<p>원소가 똑같은 비율로 떨어지면 산소가 먼저 모자라고 질소는 남습니다. 원소가 떨어지는 규칙도 정해야 했습니다.</p>
+
+<h2 id="drop">원소가 덜 떨어지게 고쳤다</h2>
+<p>처음에는 몬스터를 잡을 때마다 원소가 반드시 나왔습니다. 시험판을 해 보니 너무 잘 떨어졌습니다. 그래서 몬스터에 따라 30%나 50%로 낮췄습니다.</p>
+<figure><div class="fig"><p class="ft">한 판에 떨어지는 원소가 4분의 1로 줄었습니다</p>
+<div class="row" style="margin-top:0"><div class="l"><span>반드시 나올 때</span><b>36번</b></div><div class="bar"><i style="width:100%"></i></div></div>
+<div class="row"><div class="l"><span>30%나 50%로 낮춘 뒤</span><b>7~9번</b></div><div class="bar"><i class="m" style="width:22%"></i></div></div>
+</div><figcaption>그림 7. 자동으로 한 판을 돌려 원소가 떨어진 횟수를 센 것입니다. 아래 막대는 가운데 값인 8번으로 그렸습니다.</figcaption></figure>
+<p>확률만 낮추면 운이 나쁠 때 아무것도 만들지 못합니다. 그래서 세 번 연속으로 나오지 않으면 다음에는 반드시 나오게 했습니다. 나올 때는 모자란 원소가 먼저 나옵니다.</p>
 
 <h2 id="scene">합성하는 동안 시간을 늦췄다</h2>
 <p>합성을 시작하면 시간이 느려집니다. 원자가 캐릭터의 머리 위를 돌다가 서로 부딪히고, 분자 모양으로 붙습니다. 합성이 끝나면 옷과 머리 장식이 능력에 맞게 바뀝니다.</p>
+<figure><img class="shot" src="/posts/game-01-atom/water.webp" width="1600" height="900" alt="머리 위에 물 분자가 떠 있고 화면 아래에 H + H + O = H2O 라고 적힌 합성 장면"><figcaption>그림 8. 물을 합성하는 시험판 화면입니다. 머리 위에 물 분자가 뜨고 옷이 파랗게 바뀌었습니다. 왼쪽 위에는 모은 원소와 조합 네 가지가 나옵니다.</figcaption></figure>
 <figure><div class="fig"><p class="ft">합성 장면의 순서</p>
 <div class="vt"><div><b>늦추기</b><span>주변의 시간이 느려진다</span></div><div><b>돌기</b><span>모은 원자가 머리 위를 돈다</span></div><div class="on"><b>부딪히기</b><span>원자가 붙어 분자 모양이 된다</span></div><div><b>바뀌기</b><span>옷과 머리 장식이 달라진다</span></div></div>
-</div><figcaption>그림 5. 처음 만드는 능력은 2초쯤, 다음부터는 1초쯤 보여줍니다.</figcaption></figure>
+</div><figcaption>그림 9. 처음 만드는 능력은 2초쯤, 다음부터는 1초쯤 보여줍니다.</figcaption></figure>
 <p>장면의 길이는 둘로 나눴습니다. 처음 만든 능력은 천천히 보여 주고, 같은 능력을 다시 만들 때는 짧게 지나갑니다. 다시 만든 능력은 레벨이 오릅니다.</p>
+<figure><img class="shot" src="/posts/game-01-atom/ice.webp" width="1600" height="900" alt="머리 위에 여섯 개의 물 분자가 고리로 이어진 얼음 합성 장면"><figcaption>그림 10. 얼음은 물 분자가 고리로 이어진 모양으로 나타냈습니다.</figcaption></figure>
 
 <h2 id="next">아직 정하지 않은 것</h2>
 <table><thead><tr><th>남은 것</th><th>내용</th></tr></thead><tbody>

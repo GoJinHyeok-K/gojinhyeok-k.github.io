@@ -198,3 +198,9 @@ td:first-child{width:42%}
 @media(max-width:700px){.cmb div{grid-template-columns:1fr auto;gap:6px 12px}.cmb .keys{grid-column:1/-1}.pick,.make{grid-template-columns:1fr 1fr}}
 .article table+p{margin-top:28px}
 .two>.zb,.two>.shot{align-self:start}
+
+/* 겹쳐 보는 정답 막대 */
+.ov .l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px}
+.ov .l b{font-size:26px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.ov .b{display:flex;gap:3px;height:44px;margin:6px 0 18px}
+.ov .b i{border-radius:4px;background:var(--track)}.ov .b i.m{background:var(--me)}.ov .b i.g{background:var(--base)}

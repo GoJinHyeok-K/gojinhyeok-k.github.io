@@ -9,7 +9,7 @@ tags: [AI, 백테스트]
 sub:
   - 실적 발표 720개를 읽힌 시험 기록
 cover: /posts/05-reading-test/cover.webp
-coverAlt: AI만 맞힌 96건과 단순한 방법만 맞힌 85건을 점으로 나란히 그린 그림
+coverAlt: 100문제짜리 시험으로 바꾸면 글을 읽은 AI는 58점, 글을 안 읽은 방법은 55점이라고 적은 그림
 og: /posts/05-reading-test/og.png
 ---
 
@@ -48,19 +48,41 @@ og: /posts/05-reading-test/og.png
 
 <h2 id="simple">단순한 방법과 한 건씩 비교했다</h2>
 <p>동전보다 낫다는 것만으로는 부족합니다. 거래대금이 큰 회사를 고르는 방법은 만드는 데 몇 줄이면 되고 비용도 들지 않습니다. AI에게 글을 읽힐 이유가 있으려면 이 방법보다 나아야 합니다.</p>
-<p>같은 406개에서 AI는 236개, 단순한 방법은 225개를 맞혔습니다. 11개 차이입니다. 둘 다 맞혔거나 둘 다 틀린 225개를 빼면 한쪽만 맞힌 것은 181개가 남습니다. AI만 맞힌 것이 96개, 단순한 방법만 맞힌 것이 85개입니다.</p>
-<figure><div class="fig"><p class="ft">한쪽만 맞힌 181개는 96 대 85로 갈렸습니다</p>
-<div class="simd pr"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="key"><span><i></i>AI만 맞힘 96</span><span><i class="g"></i>단순한 방법만 맞힘 85</span><span><i class="t"></i>결과가 같음 225</span></div>
-</div><figcaption>그림 6. 점 하나가 실적 발표 하나입니다. 단순한 방법은 거래대금이 가운데보다 큰 회사가 더 오른다고 보는 것입니다.</figcaption></figure>
-<p>실력이 똑같은 둘을 비교해도 이 정도로 벌어질 확률이 약 23%입니다. 동전을 181번 던져 앞면이 96번 이상 나올 확률과 같습니다. 그래서 AI가 단순한 방법보다 낫다고 말할 수 없습니다.</p>
+<p>같은 406개에서 AI는 236개, 글을 읽지 않는 이 방법은 225개를 맞혔습니다. 11개 차이입니다. 둘 다 맞힌 140개를 빼면 AI만 맞힌 것이 96개, 글을 안 읽은 방법만 맞힌 것이 85개입니다.</p>
+<figure><div class="fig"><p class="ft">406문제를 풀면 AI가 11문제를 더 맞혔습니다</p>
+<div class="ov"><div class="l"><span>글을 읽은 AI</span><b>236개</b></div><div class="b"><i style="flex:140"></i><i class="m" style="flex:96"></i></div>
+<div class="l"><span>글을 안 읽은 방법</span><b>225개</b></div><div class="b" style="width:95.34%"><i style="flex:140"></i><i class="g" style="flex:85"></i></div></div>
+<div class="key"><span><i class="t"></i>둘 다 맞힘 140</span><span><i></i>AI만 맞힘 96</span><span><i class="g"></i>안 읽은 방법만 맞힘 85</span></div>
+</div><figcaption>그림 6. 실적 발표 하나를 한 문제로 셌고, 둘 다 틀린 문제는 그리지 않았습니다. 글을 안 읽은 방법은 거래대금이 중앙값보다 큰 회사가 더 오른다고 보는 것입니다.</figcaption></figure>
+<p>11문제를 더 맞힌 것이 실력인지 운인지 확인해야 합니다. 실력이 똑같은 둘을 여러 번 겨루게 하고, 운만으로 이만큼 앞서는 일이 얼마나 자주 나오는지 세면 됩니다.</p>
+<figure><div class="fig sim"><p class="ft" id="duel-q">11문제 차이, 실력일까 운일까?</p>
+<div class="simd" id="duel-d" style="grid-template-columns:repeat(20,1fr)" role="img" aria-label="점 100개 가운데 실력이 같은데도 11문제 이상 앞선 판만 진하게 표시하는 그림"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="simb"><button type="button" id="duel-go">100번 겨루기</button><span id="duel-t">실력이 똑같은 둘을 100번 겨루게 합니다</span></div></div>
+<figcaption>그림 7. 점 하나가 한 판입니다. 답이 갈린 181문제를 동전 던지기로 정하고, 한쪽이 96문제 이상 맞힌 판을 진하게 표시합니다. 누를 때마다 결과가 달라집니다.</figcaption></figure>
+<script>
+{
+  const dots = [...document.querySelectorAll('#duel-d i')];
+  document.getElementById('duel-go').addEventListener('click', () => {
+    let lead = 0;
+    for (const dot of dots) {
+      let hit = 0;
+      for (let i = 0; i < 181; i++) if (Math.random() < 0.5) hit++;
+      dot.className = hit >= 96 ? 'f' : '';
+      if (hit >= 96) lead++;
+    }
+    document.getElementById('duel-q').textContent = '100번 중 ' + lead + '번은 운만으로 앞섰습니다';
+    document.getElementById('duel-t').textContent = '진한 점이 운만으로 11문제 이상 앞선 판입니다';
+  });
+}
+</script>
+<p>계산하면 그 확률은 약 23%입니다. 실력이 똑같아도 네 번에 한 번쯤은 AI가 이만큼 앞섭니다. 그래서 AI가 글을 안 읽는 방법보다 낫다고 말할 수 없습니다.</p>
 <p>더 못하다는 뜻도 아닙니다. 지금과 같은 비율로 차이가 이어진다면, 판단이 약 2,300개는 쌓여야 우연으로 보기 어려워집니다. 이번에 비교한 것은 406개입니다.</p>
 
 <h2 id="korea">국내 공시는 합격선에 못 미쳐 제외했다</h2>
 <p>같은 날 국내 회사의 잠정실적 공시 228개도 읽혔습니다. 186개를 판단해 79개를 맞혔습니다. 42.5%로 탈락입니다.</p>
 <figure><div class="fig"><p class="ft">미국에서 맞힌 비율이 국내에서는 나오지 않았습니다</p>
 <div class="rg"><div><span>미국 498개</span><div class="t"><i style="left:35.3%;width:29.3%"></i><b class=m style="left:75.3%"><u>57.6%</u></b></div></div><div><span>국내 186개</span><div class="t"><i style="left:26.0%;width:48.0%"></i><b style="left:25.0%"><u>42.5%</u></b></div></div><div class="x"><span></span><div><em style="left:16.7%">40%</em><em style="left:50.0%">50%</em><em style="left:83.3%">60%</em></div></div></div>
-</div><figcaption>그림 7. 회색 띠는 우연으로 나올 수 있는 범위입니다. 국내는 띠의 왼쪽 끝을 조금 벗어났습니다.</figcaption></figure>
+</div><figcaption>그림 8. 회색 띠는 우연으로 나올 수 있는 범위입니다. 국내는 띠의 왼쪽 끝을 조금 벗어났습니다.</figcaption></figure>
 <p>두 시험은 읽은 재료가 다릅니다. 미국은 경영진이 실적을 설명한 통화 내용까지 있었고, 국내 공시는 거의 숫자뿐이었습니다. 재료 때문인지 시장 때문인지는 이 시험만으로 알 수 없습니다. 두 결과를 평균 내지 않고 따로 적어 두었습니다.</p>
 
 <h2 id="next">다음에는 발표가 나온 날 점수를 남긴다</h2>

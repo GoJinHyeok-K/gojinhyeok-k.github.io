@@ -89,7 +89,7 @@ og: /posts/game-03-capsule/og.png
 <div class="row" style="margin-top:0"><div class="l"><span>고치기 전</span><b>약 26ms</b></div><div class="bar"><i style="width:100%"></i></div></div>
 <div class="row"><div class="l"><span>고친 뒤</span><b>약 3.5ms</b></div><div class="bar"><i class="m" style="width:13.5%"></i></div></div>
 </div><figcaption>그림 8. 내장 그래픽에서 잰 평균입니다. 막대가 짧을수록 화면이 부드럽습니다.</figcaption></figure>
-<p>다음은 시나리오입니다. 초안이 정해지면 이어서 적겠습니다.</p>
+<p>규칙은 시험하면서 계속 고치고 있습니다. 바뀐 내용은 이어서 적겠습니다.</p>
 
 <h3 id="terms">계산 조건</h3>
 <div class="note"><ul>

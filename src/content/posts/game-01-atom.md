@@ -105,6 +105,5 @@ og: /posts/game-01-atom/og.png
 <h2 id="next">아직 정하지 않은 것</h2>
 <table><thead><tr><th>남은 것</th><th>내용</th></tr></thead><tbody>
 <tr><td>장비</td><td>방어구와 액세서리를 넣을 생각입니다. 액세서리는 옆에서 함께 공격하는 역할로 두려고 합니다.</td></tr>
-<tr><td>무기 강화</td><td>레벨이 오를 때 무엇이 얼마나 강해질지 정해야 합니다.</td></tr>
-<tr><td>시나리오</td><td>아직 초안 전입니다. 초안이 잡히면 장면과 등장인물을 정합니다.</td></tr></tbody></table>
+<tr><td>무기 강화</td><td>레벨이 오를 때 무엇이 얼마나 강해질지 정해야 합니다.</td></tr></tbody></table>
 <p>능력을 얻으려면 먼저 몬스터를 잡아야 합니다. <a href="/posts/game-02-combat/">2편</a>에는 망치로 싸우는 방법을 어떻게 정했는지 적었습니다.</p>

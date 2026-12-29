@@ -22,7 +22,21 @@ const stack = [
       <p><b class="subt">아이디어가 넘쳐서 재미 삼아 만드는 게임</b>수익화 프로젝트와 달리 게임은 AI 에이전트가 전면 개발합니다. 저는 기획하고 지시하고, 직접 해 보며 고칠 곳을 짚어 돕습니다. 바이브 코딩으로 어디까지 만들 수 있는지 시험한 기록입니다.</p>
     </section>
 
-    <section class="wrap" id="posts"><PostList posts={posts} /></section>
+    <section class="wrap" id="posts">
+      <PostList posts={posts}>
+        <section class="project-summary">
+          <h2>프로젝트 한눈에 보기</h2>
+          <div class="project-summary-grid">
+            <article>
+              <h3>3D 액션 게임</h3>
+              <p class="project-summary-state">설계 단계</p>
+              <p>원소로 능력을 합성하고 망치 콤보를 이어 가는 게임입니다.</p>
+            </article>
+          </div>
+          <a class="more" href="#projects">프로젝트 자세히 보기</a>
+        </section>
+      </PostList>
+    </section>
 
     <section class="proj" id="projects">
       <div class="wrap">

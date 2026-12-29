@@ -15,6 +15,7 @@ const projects = [
   {
     name: 'stock-ai',
     state: '2026년 11월 완료',
+    summary: '주가 데이터로 오를 종목을 고르는 시스템입니다.',
     text: '주가 297만 행을 모아 오를 종목을 고르는 시스템입니다. 수집, 예측, 로그인, 조회 API를 만들었습니다. 고른 10종목의 적중률은 41.4%로 무작위 25.1%보다 높았고, 다시 학습한 모델의 백테스트 수익률은 코스피에 못 미쳤습니다.',
     stack: [
       ['Spring Cloud Gateway', '/posts/02-choosing-tools/#gateway'],
@@ -31,6 +32,7 @@ const projects = [
   {
     name: 'Q-Engine',
     state: '만드는 중',
+    summary: '투자 규칙을 채점해 통과한 것만 가상으로 돌리는 엔진입니다.',
     text: '투자 규칙을 먼저 채점하고, 통과한 것만 가상으로 돌려 보는 엔진입니다. 규칙 시험과 설계를 마치고 엔진 코드를 시작합니다.',
     stack: [
       ['Java, Go, Python 역할', '/posts/04-q-engine/#servers'],
@@ -52,7 +54,21 @@ const projects = [
     </section>
 
     <section class="wrap" id="posts">
-      <PostList posts={posts} />
+      <PostList posts={posts}>
+        <section class="project-summary">
+          <h2>프로젝트 한눈에 보기</h2>
+          <div class="project-summary-grid">
+            {projects.map((p) => (
+              <article>
+                <h3>{p.name}</h3>
+                <p class="project-summary-state">{p.state}</p>
+                <p>{p.summary}</p>
+              </article>
+            ))}
+          </div>
+          <a class="more" href="#projects">프로젝트 자세히 보기</a>
+        </section>
+      </PostList>
     </section>
 
     <section class="wrap recent">

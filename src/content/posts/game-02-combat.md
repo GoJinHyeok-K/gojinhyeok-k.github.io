@@ -8,6 +8,7 @@ period: 2026년 12월
 tags: [바이브 코딩, 전투 설계]
 sub:
   - 3D 액션 게임의 전투 설계 기록
+shot: /posts/game-02-combat/combo.webp
 cover: /posts/game-02-combat/cover.webp
 coverAlt: 왼쪽과 오른쪽 클릭을 섞은 다섯 가지 콤보를 버튼 모양으로 쌓은 그림
 og: /posts/game-02-combat/og.png

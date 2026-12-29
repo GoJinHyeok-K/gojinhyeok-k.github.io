@@ -8,7 +8,7 @@ period: 2026년 6월 ~ 11월
 tags: [Python, XGBoost, 검증]
 sub:
   - 개인 프로젝트 stock-ai를 만들고 채점한 기록
-  - 그래프는 백테스트로 계산한 연 환산 수익률입니다
+  - 표지는 상위 25% 안에 든 종목의 비율입니다
 cover: /posts/03-stock-ai-retrospective/cover.webp
 coverAlt: 모델이 고른 10종목의 적중률 41.4퍼센트와 무작위 25.1퍼센트를 비교한 막대그래프
 og: /posts/03-stock-ai-retrospective/og.png

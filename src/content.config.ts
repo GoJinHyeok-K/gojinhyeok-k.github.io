@@ -18,6 +18,7 @@ const posts = defineCollection({
     tags: z.array(z.string()),
     sub: z.array(z.string()),
     cover: z.string(),
+    shot: z.string().optional(),
     coverAlt: z.string(),
     og: z.string(),
   }),

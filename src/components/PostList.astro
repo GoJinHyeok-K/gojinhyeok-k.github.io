@@ -11,7 +11,7 @@ const rest = posts.slice(0, -1);
 const nb = (s: string) => s.replaceAll('Q-Engine', '<span class="nb">Q-Engine</span>');
 ---
 <a class="lead" href={`/posts/${latest.id}/`}>
-  <img src={latest.data.cover} alt="" width="1200" height="750" />
+  <img class:list={{ shot: latest.data.shot }} src={latest.data.shot ?? latest.data.cover} alt="" width="1200" height="750" />
   <div>
     <p class="meta"><b>최근 글</b><span>{latest.data.period}</span><span>{readMinutes(latest)}분 읽기</span></p>
     <h2>{latest.data.title}</h2>
@@ -20,12 +20,14 @@ const nb = (s: string) => s.replaceAll('Q-Engine', '<span class="nb">Q-Engine</s
   </div>
 </a>
 
+<slot />
+
 {rest.length > 0 && (
   <h2 class="sec">여기까지 온 과정</h2>
   <div class="cards">
     {rest.map((p) => (
       <a class="post" href={`/posts/${p.id}/`}>
-        <img src={p.data.cover} alt="" width="1200" height="750" loading="lazy" />
+        <img class:list={{ shot: p.data.shot }} src={p.data.shot ?? p.data.cover} alt="" width="1200" height="750" loading="lazy" />
         <p class="meta"><b>{p.data.order}편</b><span>{p.data.period}</span><span>{readMinutes(p)}분 읽기</span></p>
         <h3>{p.data.title}</h3>
         <p set:html={nb(p.data.description)} />

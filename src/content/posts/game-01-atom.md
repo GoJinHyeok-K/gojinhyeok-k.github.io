@@ -8,6 +8,7 @@ period: 2026년 12월
 tags: [바이브 코딩, 합성 규칙]
 sub:
   - 3D 액션 게임의 능력 시스템 설계 기록
+shot: /posts/game-01-atom/steam.webp
 cover: /posts/game-01-atom/cover.webp
 coverAlt: 수소와 산소가 붙은 물 분자와 탄소에 산소가 붙은 분자를 나란히 그린 그림
 og: /posts/game-01-atom/og.png

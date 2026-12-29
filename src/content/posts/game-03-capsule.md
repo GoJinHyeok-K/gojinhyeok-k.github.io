@@ -8,6 +8,7 @@ period: 2026년 12월
 tags: [바이브 코딩, 확률]
 sub:
   - 3D 액션 게임의 보상 설계 기록
+shot: /posts/game-03-capsule/smash.webp
 cover: /posts/game-03-capsule/cover.webp
 coverAlt: 동그란 캡슐 100개 가운데 13개만 진하게 남은 그림
 og: /posts/game-03-capsule/og.png

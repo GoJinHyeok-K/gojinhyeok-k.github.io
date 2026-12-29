@@ -4,7 +4,7 @@
 .head .meta,.head .tags{justify-content:center}
 .head h1{font-size:46px;line-height:1.28;margin:14px 0 18px}
 .head .sub{margin:0 0 18px;color:var(--sub);line-height:1.7}
-.cover{display:block;width:calc(100% - 48px);max-width:1072px;height:auto;aspect-ratio:1200/560;object-fit:cover;margin:0 auto;border-radius:16px}
+.cover{display:block;width:calc(100% - 48px);max-width:760px;height:auto;aspect-ratio:1200/560;object-fit:cover;margin:0 auto;border-radius:16px}
 .cols{max-width:1072px;margin:0 auto;display:grid;grid-template-columns:minmax(0,760px) 220px;justify-content:space-between;padding:56px 0 0}
 .article{min-width:0}
 .article h2{font-size:29px;line-height:1.38;margin:76px 0 16px}
@@ -83,7 +83,7 @@ figcaption{font-size:14px;line-height:1.6;color:var(--sub);margin-top:10px}
 .stage b{font-size:17px;line-height:1.35}
 .stage small{display:block;font-size:14px;font-weight:500;color:var(--sub)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips span{background:var(--track);border-radius:6px;padding:3px 10px;font-size:15px;line-height:1.6}
+.chips{gap:2px 16px}.chips span{font-size:15px;line-height:1.7;color:var(--sub)}
 .row{margin-top:18px}
 .row .l{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;gap:12px}
 .row .l b{font-size:26px;font-weight:800;line-height:1.2;letter-spacing:-.02em}

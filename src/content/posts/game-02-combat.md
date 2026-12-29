@@ -14,7 +14,7 @@ og: /posts/game-02-combat/og.png
 ---
 
 <p>망치를 든 캐릭터가 몬스터와 싸우는 게임을 설계하고 있습니다. 쓰는 버튼은 왼쪽 클릭과 오른쪽 클릭, 두 개입니다. 왼쪽을 몇 번 치고 오른쪽을 누르는지에 따라 <strong>다섯 가지 마무리</strong>가 나옵니다.</p>
-<p>처음 시험판에는 왼쪽 클릭 하나뿐이었습니다. 코드는 AI 클로드가 쓰고, 저는 직접 해 보며 아쉬운 점을 짚어 다시 지시했습니다. 이 글에는 무엇을 짚었고 어떻게 달라졌는지 적었습니다.</p>
+<p>처음 시험판에는 왼쪽 클릭 하나뿐이었습니다. 코드는 AI 클로드가 쓰고, 저는 직접 해 보며 아쉬운 점을 짚어 다시 지시했습니다. 게임은 아직 설계 단계입니다. 이 글에는 무엇을 짚었고 어떻게 달라졌는지 적었습니다.</p>
 <figure><div class="fig"><p class="ft">왼쪽을 친 횟수가 마무리를 정합니다</p>
 <div class="cmb"><div><span class="keys" role="img" aria-label="우"><i class=r>우</i></span><b>내려찍기</b><span>한 번에 세게</span></div><div><span class="keys" role="img" aria-label="좌 우"><i>좌</i><i class=r>우</i></span><b>띄우기</b><span>적을 공중으로</span></div><div><span class="keys" role="img" aria-label="좌 좌 우"><i>좌</i><i>좌</i><i class=r>우</i></span><b>회전 망치</b><span>돌면서 4번</span></div><div><span class="keys" role="img" aria-label="좌 좌 좌 우"><i>좌</i><i>좌</i><i>좌</i><i class=r>우</i></span><b>난타</b><span>연달아 7번</span></div><div><span class="keys" role="img" aria-label="좌 좌 좌 좌 우"><i>좌</i><i>좌</i><i>좌</i><i>좌</i><i class=r>우</i></span><b>대지 강타</b><span>주변의 적 전부</span></div></div>
 </div><figcaption>그림 1. 좌는 왼쪽 클릭, 우는 오른쪽 클릭입니다.</figcaption></figure>

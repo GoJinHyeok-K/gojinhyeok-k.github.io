@@ -24,16 +24,16 @@ og: /posts/02-choosing-tools/og.png
 </div></div><figcaption>그림 1. 알던 기술과 고른 기술을 짝지었습니다.</figcaption></figure>
 
 <h2 id="gateway">입구는 익숙한 Spring으로</h2>
-<p>모든 요청은 Spring Cloud Gateway를 먼저 지납니다. 로그인과 권한을 여기서 끝내고, 뒤에 있는 서버는 자기 일만 합니다. 보안을 가장 중요하게 봤기 때문에 입구만큼은 Spring을 골랐습니다.</p>
+<p>모든 요청은 Spring Cloud Gateway를 먼저 지납니다. 로그인과 요청 제한을 여기서 맡고, 뒤에 있는 Go API는 토큰의 서명을 한 번 더 확인하고 데이터를 조회합니다. 보안을 가장 중요하게 봤기 때문에 입구만큼은 Spring을 골랐습니다.</p>
 <p>요청 하나가 화면에 보일 종목 정보로 돌아오기까지 다섯 곳을 지납니다.</p>
-<figure><div class="fig"><p class="ft">보안은 앞의 세 단계에서 끝납니다</p>
+<figure><div class="fig"><p class="ft">Go API도 토큰의 서명을 확인합니다</p>
 <div class="vt">
 <div class="on"><b>토큰 확인</b><span>서명과 만료 시간을 확인합니다. 틀리면 401로 돌려보냅니다</span></div>
 <div class="on"><b>헤더 정리</b><span>사용자가 보낸 번호와 권한은 버리고 확인한 값을 넣습니다</span></div>
 <div class="on"><b>횟수 제한</b><span>1분에 100번까지 받습니다. 로그인 전에는 IP로 셉니다</span></div>
-<div><b>Go API</b><span>필요한 데이터만 조회해 돌려줍니다</span></div>
+<div><b>Go API</b><span>토큰의 서명을 다시 확인하고, 필요한 데이터만 조회해 돌려줍니다</span></div>
 <div><b>PostgreSQL</b><span>주가, 뉴스, 재무제표가 있습니다</span></div>
-</div></div><figcaption>그림 2. Gateway가 앞의 세 단계를 맡습니다.</figcaption></figure>
+</div></div><figcaption>그림 2. Gateway가 앞의 세 단계를 맡고, Go API가 토큰을 다시 확인합니다.</figcaption></figure>
 <p>Gateway에는 두 가지 방식이 있습니다. 많이 알려진 것은 WebFlux지만 저는 WebMVC와 가상 스레드를 골랐습니다.</p>
 <figure><div class="fig"><p class="ft">빠른 방식보다 고칠 수 있는 방식을 골랐습니다</p>
 <div class="two"><div class="card"><h4>WebFlux</h4><p class="big">버림</p><p class="sp">오류가 났을 때 호출 순서를 따라가기 어렵습니다. 코드 한 줄이 스레드를 막으면 전체가 멈출 수 있습니다.</p></div>
@@ -46,7 +46,8 @@ og: /posts/02-choosing-tools/og.png
       enabled: true</div>
 
 <p style="margin-top:28px">입구에서 하는 일 하나를 코드로 보면 이렇습니다. 사용자가 보낸 사용자 번호와 권한 헤더는 지우고, 서버가 확인한 값만 다시 넣습니다. 헤더를 꾸며서 다른 사람인 척하는 것을 막습니다.</p>
-<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(850px,100%)"><img src="/posts/02-choosing-tools/header.webp" width="850" height="498" alt="VS Code에서 연 UserHeaderFilter.java의 getHeaderNames 메서드"></div><figcaption>그림 4. Gateway 소스입니다. 뒤에 있는 서버는 이 값만 믿습니다.</figcaption></figure>
+<figure class="cap"><div class="scr" tabindex="0" style="max-width:min(850px,100%)"><img src="/posts/02-choosing-tools/header.webp" width="850" height="498" alt="VS Code에서 연 UserHeaderFilter.java의 getHeaderNames 메서드"></div><figcaption>그림 4. Gateway 소스입니다. 사용자가 꾸며 보낸 헤더는 여기서 지워집니다.</figcaption></figure>
+<p>Go API는 이 헤더를 믿고 넘어가지 않습니다. 함께 넘어온 토큰의 서명을 공개키로 직접 확인합니다. Gateway를 거치지 않고 바로 들어온 요청도 토큰이 없으면 401로 돌려보냅니다. 메뉴 조회는 토큰 없이도 되고, 토큰이 있으면 서명을 확인합니다.</p>
 
 <h3 id="token">로그아웃이 되는 토큰을 만들었다</h3>
 <p>JWT는 서버가 기억하지 않아도 확인할 수 있어 편합니다. 대신 한번 내주면 만료될 때까지 취소할 수 없습니다. 로그아웃을 눌러도 토큰은 살아 있습니다. 그래서 수명이 다른 토큰 두 개로 나눴습니다.</p>

@@ -14,13 +14,13 @@ coverAlt: 모델이 고른 10종목의 적중률 41.4퍼센트와 무작위 25.1
 og: /posts/03-stock-ai-retrospective/og.png
 ---
 
-<p>주가 297만 행을 학습하는 예측 모델을 만들었습니다. 모델이 고른 10종목 가운데 <strong>41.4%</strong>가 그날 상위 25% 안에 들었습니다. 무작위로 고르면 25.1%입니다.</p>
+<p>주가 297만 행을 모아 219만 행으로 학습하고 55만 행으로 시험한 예측 모델을 만들었습니다. 모델이 고른 10종목 가운데 <strong>41.4%</strong>가 그날 상위 25% 안에 들었습니다. 무작위로 고르면 25.1%입니다.</p>
 <p>수익률은 코스피에 못 미쳤습니다. 같은 기간 연 환산으로 57.9% 대 98.4%였습니다. 이 글에는 시스템의 구조와 데이터 오류를 찾아 고친 과정을 적었습니다. 수익률은 모두 과거 데이터로 계산한 백테스트 결과입니다.</p>
 
 <figure><div class="fig"><div class="two">
 <div class="card"><h4>만든 결과</h4>
 <div class="k"><b>41.4%</b><span>상위 10종목 적중률, 무작위는 25.1%</span></div>
-<div class="k"><b>-47% 대신 -29%</b><span>폭락 방어 규칙을 쓴 최대 낙폭</span></div>
+<div class="k"><b>-47.3%에서 -29.5%</b><span>폭락 방어 규칙을 쓴 최대 낙폭, 2015년부터 2025년까지 따로 한 시험</span></div>
 <div class="k"><b>9개</b><span>컨테이너로 나눠 연결한 시스템</span></div></div>
 <div class="card"><h4>찾아서 고친 문제</h4>
 <div class="k"><b>0.669</b><span>날짜 효과로 부풀어 있던 예측 점수</span></div>
@@ -42,7 +42,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <figure><div class="fig"><p class="ft">학습과 시험 사이를 3거래일 비웠습니다</p>
 <div class="spl"><div class="a"><b>학습</b><span>2,186,324행</span></div><div class="g"></div><div class="b"><b>시험</b><span>551,018행</span></div></div>
 <div class="splx"><span>2021년 1월부터</span><span>비운 기간<br>3거래일</span><span>2025년 7월 31일부터</span></div></div>
-<figcaption>그림 3. 최종 학습 로그의 숫자입니다. 비운 칸은 알아보기 쉽게 넓게 그렸습니다.</figcaption></figure>
+<figcaption>그림 3. 적중률 41.4%가 나온 학습 로그의 숫자입니다. 모은 297만 행에서 거래정지 종목과 값이 빈 행을 뺐습니다. 비운 칸은 알아보기 쉽게 넓게 그렸습니다.</figcaption></figure>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(990px,100%)"><img src="/posts/03-stock-ai-retrospective/split.webp" width="990" height="386" alt="VS Code에서 연 pattern.py의 기간 분할 코드"></div><figcaption>그림 4. 기간을 나누는 소스입니다. 232번 줄이 경계에서 3거래일을 뺍니다.</figcaption></figure>
 
 <h2 id="failed">검증하면서 찾은 문제</h2>
@@ -91,7 +91,7 @@ og: /posts/03-stock-ai-retrospective/og.png
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(990px,100%)"><img src="/posts/03-stock-ai-retrospective/cost.webp" width="990" height="401" alt="VS Code에서 연 realistic_check.py의 순수익 계산"></div><figcaption>그림 12. 다시 채점한 코드입니다. 243번 줄에서 살 때와 팔 때의 수수료, 세금, 체결 오차를 모두 뺍니다.</figcaption></figure>
 <figure><div class="fig"><p class="ft">대표 구성 네 가지 모두 코스피보다 수익이 낮았습니다</p>
 <div class="cmp"><div class="h">구성</div><div class="h">연 환산 수익률</div><div class="h">최대 낙폭</div><div class="n top1">코스피 보유</div><div class="v top1"><i style="width:49.2%"></i>98.4%</div><div class="v top1">-39%</div><div class="n">10일 보유, 전체 종목</div><div class="v"><i style="width:28.9%"></i>57.9%</div><div class="v">-36%</div><div class="n">10일 보유, 거래 많은 종목</div><div class="v"><i style="width:15.2%"></i>30.3%</div><div class="v">-51%</div><div class="n">10일 보유, 하락장에 쉼</div><div class="v"><i style="width:12.7%"></i>25.4%</div><div class="v">-20%</div><div class="n">3일 보유</div><div class="v"><i style="width:1.0%"></i>1.0%</div><div class="v">-54%</div></div></div>
-<figcaption>그림 13. 2025년 7월 25일부터 2026년 9월 4일까지 272거래일 백테스트입니다. 최대 낙폭은 고점에서 가장 많이 떨어진 폭입니다.</figcaption></figure>
+<figcaption>그림 13. 2025년 7월 25일부터 2026년 9월 4일까지 272거래일 백테스트입니다. 종목을 2,325개로 줄여 다시 학습한 모델을 썼고, 이 모델의 상위 10종목 적중률은 41.3%입니다. 최대 낙폭은 고점에서 가장 많이 떨어진 폭입니다.</figcaption></figure>
 <p>이 비교는 서버, 인증, API를 만든 뒤에 했습니다. 다음 프로젝트에서는 가장 먼저 하도록 순서를 바꿨습니다.</p>
 
 <h2 id="worked">고친 뒤 나아진 것</h2>
@@ -130,7 +130,8 @@ og: /posts/03-stock-ai-retrospective/og.png
 
 <h3 id="terms">측정 조건</h3>
 <div class="note"><ul>
-<li>학습: 2021년 1월부터 2025년 7월까지, 297만 행, 2,418종목, 피처 40개. 이후 기간으로 채점했습니다.</li>
+<li>적중률 41.4%: 2,418종목, 피처 40개. 2021년 1월부터 2025년 7월까지 2,186,324행으로 학습하고, 7월 31일부터 551,018행으로 채점했습니다.</li>
+<li>그림 13의 모델: 2,325종목, 피처 40개. 2,149,094행으로 학습하고, 2025년 7월 25일부터 채점했습니다. 적중률은 41.3%입니다.</li>
 <li>그림 13: 다음 날 시가 매수, 매도세 0.20%, 수수료 0.015%, 거래대금별 체결 오차를 반영했습니다.</li>
 <li>그림 13의 기간은 코스피가 크게 오른 한 구간입니다. 10일 보유 기준으로 겹치지 않는 표본이 약 27개라서 일반적인 결론으로 보기는 어렵습니다.</li>
 <li>모든 수익률은 백테스트이며 투자 권유가 아닙니다.</li></ul></div>

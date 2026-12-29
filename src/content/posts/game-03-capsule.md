@@ -14,7 +14,7 @@ og: /posts/game-03-capsule/og.png
 ---
 
 <p>몬스터를 잡아 레벨이 오르면 캡슐을 하나 뽑습니다. 나온 보상은 그대로 받아도 되고, <strong>두 배에 걸어도</strong> 됩니다. 이기면 두 배, 지면 꽝입니다. 최대 8배까지 갈 수 있고, 거기까지 남을 확률은 <strong>12.5%</strong>입니다.</p>
-<p>코드는 AI 클로드가 쓰고, 저는 규칙을 제안하고 직접 해 보며 고칠 곳을 짚었습니다. 이 글에는 보상을 뽑기로 정한 과정과, 걸수록 어떻게 되는지 계산한 내용, 해 보고 고치게 한 내용을 적었습니다.</p>
+<p>코드는 AI 클로드가 쓰고, 저는 규칙을 제안하고 직접 해 보며 고칠 곳을 짚었습니다. 게임은 아직 설계 단계입니다. 이 글에는 보상을 뽑기로 정한 과정과, 걸수록 어떻게 되는지 계산한 내용, 해 보고 고치게 한 내용을 적었습니다.</p>
 <figure><div class="fig"><p class="ft">두 배에 계속 걸었을 때 보상이 남을 확률</p>
 <div class="row" style="margin-top:0"><div class="l"><span>그대로 받기, 1배</span><b>100%</b></div><div class="bar"><i class="m" style="width:100%"></i></div></div>
 <div class="row"><div class="l"><span>한 번 걸기, 2배</span><b>50%</b></div><div class="bar"><i class="m" style="width:50%"></i></div></div>

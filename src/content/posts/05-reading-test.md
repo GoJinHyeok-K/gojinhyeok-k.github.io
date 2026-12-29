@@ -14,7 +14,7 @@ og: /posts/05-reading-test/og.png
 ---
 
 <p>AI에게 미국 회사의 실적 발표 720개를 읽혔습니다. AI가 판단을 내린 것은 498개였고, 그중 287개를 맞혔습니다. 57.6%입니다.</p>
-<p>시험 전에 적어 둔 합격선 55%는 넘었습니다. 그런데 글을 한 줄도 읽지 않고 거래가 많은 회사만 고르는 방법도 55.4%를 맞혔습니다. 이 글에는 그 차이를 믿어도 되는지 확인한 과정을 적었습니다.</p>
+<p>전체 720개 가운데 600개를 읽히기 전에 적어 둔 합격선 55%는 넘었습니다. 그런데 글을 한 줄도 읽지 않고 거래가 많은 회사만 고르는 방법도 55.4%를 맞혔습니다. 이 글에는 그 차이를 믿어도 되는지 확인한 과정을 적었습니다.</p>
 <figure><div class="fig"><p class="ft">글을 읽지 않는 방법도 55% 안팎을 맞혔습니다</p>
 <div class="row" style="margin-top:0"><div class="l"><span>AI가 글을 읽고 고르기</span><b>58.1%</b></div><div class="bar"><i class="m" style="width:58.1%"></i></div></div>
 <div class="row"><div class="l"><span>거래대금이 큰 회사 고르기</span><b>55.4%</b></div><div class="bar"><i style="width:55.4%"></i></div></div>
@@ -30,7 +30,7 @@ og: /posts/05-reading-test/og.png
 </div><figcaption>그림 2. 모두 2026년입니다. 채점할 때는 발표마다 20거래일 뒤 주가까지 나와 있었습니다.</figcaption></figure>
 <p>AI에게는 발표 글에서 숫자와 전망 문장만 뽑아 주고 주가는 보여주지 않았습니다. AI는 글마다 -2점부터 +2점까지 점수를 매겼습니다. 20거래일 뒤 수익률이 함께 읽은 회사들의 가운데보다 높을 것 같으면 플러스, 낮을 것 같으면 마이너스, 모르겠으면 0점입니다. 0점은 판단하지 않은 것으로 보고 뺐습니다.</p>
 
-<h2 id="before">읽기 전에 합격선을 적었다</h2>
+<h2 id="before">남은 600개를 읽히기 전에 합격선을 적었다</h2>
 <p>먼저 120개를 읽히고, 이어서 남은 600개를 읽혔습니다. 600개를 읽히기 전에는 채점 방법과 합격선을 파일에 적었습니다. 결과를 본 뒤에 기준을 정하면 통과하는 쪽으로 맞추게 되기 때문입니다.</p>
 <figure class="cap"><div class="scr" tabindex="0" style="max-width:min(938px,100%)"><img src="/posts/05-reading-test/prereg.webp" width="938" height="176" alt="시험 기준 파일 화면. 합격은 첫 시험과 합친 적중률 55% 초과라고 적혀 있음"></div><figcaption>그림 3. 읽기 전에 적은 기준입니다. T6은 먼저 읽은 120개, T7은 남은 600개입니다. 17줄이 합격선이고, 18줄에는 미리 알고 있던 약점을 적었습니다.</figcaption></figure>
 
@@ -58,7 +58,7 @@ og: /posts/05-reading-test/og.png
 <figure><div class="fig sim"><p class="ft" id="duel-q">11문제 차이, 실력일까 운일까?</p>
 <div class="simd" id="duel-d" style="grid-template-columns:repeat(20,1fr)" role="img" aria-label="점 100개 가운데 실력이 같은데도 11문제 이상 앞선 판만 진하게 표시하는 그림"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="simb"><button type="button" id="duel-go">100번 겨루기</button><span id="duel-t">실력이 똑같은 둘을 100번 겨루게 합니다</span></div></div>
-<figcaption>그림 7. 점 하나가 한 판입니다. 답이 갈린 181문제를 동전 던지기로 정하고, 한쪽이 96문제 이상 맞힌 판을 진하게 표시합니다. 누를 때마다 결과가 달라집니다.</figcaption></figure>
+<figcaption>그림 7. 점 하나가 한 판입니다. 답이 갈린 181문제를 동전 던지기로 정하고, AI 쪽이 96문제 이상 맞힌 판을 진하게 표시합니다. 누를 때마다 결과가 달라집니다.</figcaption></figure>
 <script>
 {
   const dots = [...document.querySelectorAll('#duel-d i')];
@@ -76,7 +76,7 @@ og: /posts/05-reading-test/og.png
 }
 </script>
 <p>계산하면 그 확률은 약 23%입니다. 실력이 똑같아도 네 번에 한 번쯤은 AI가 이만큼 앞섭니다. 그래서 AI가 글을 안 읽는 방법보다 낫다고 말할 수 없습니다.</p>
-<p>더 못하다는 뜻도 아닙니다. 지금과 같은 비율로 차이가 이어진다면, 판단이 약 2,300개는 쌓여야 우연으로 보기 어려워집니다. 이번에 비교한 것은 406개입니다.</p>
+<p>더 못하다는 뜻도 아닙니다. 지금과 같은 비율로 차이가 이어진다면, 판단이 약 2,300개는 쌓여야 우연으로 보기 어려워집니다. 두 방법의 실력이 같다고 놓고, 어느 쪽이든 이만큼 앞설 확률이 5%까지 내려가는 개수입니다. 그림 7은 AI가 앞서는 경우만 셌습니다. 이번에 비교한 것은 406개입니다.</p>
 
 <h2 id="korea">국내 공시는 합격선에 못 미쳐 제외했다</h2>
 <p>같은 날 국내 회사의 잠정실적 공시 228개도 읽혔습니다. 186개를 판단해 79개를 맞혔습니다. 42.5%로 탈락입니다.</p>

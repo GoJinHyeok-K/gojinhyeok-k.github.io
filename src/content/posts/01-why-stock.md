@@ -72,7 +72,7 @@ og: /posts/01-why-stock/og.png
 <h2 id="year">아이디어부터 1년</h2>
 <p>방향은 여러 번 바뀌었지만 기획부터 서버, 데이터, 모델, 화면까지 직접 만들어 봤습니다.</p>
 <figure><div class="fig"><p class="ft">1년 동안 만든 것</p><div class="two keep">
-<div class="card"><div class="k"><b>125개</b><span>stock-ai 저장소의 커밋</span></div><div class="k"><b>297만 행</b><span>학습에 쓴 주가 데이터</span></div></div>
+<div class="card"><div class="k"><b>125개</b><span>stock-ai 저장소의 커밋</span></div><div class="k"><b>297만 행</b><span>모델을 만들려고 모은 주가 데이터</span></div></div>
 <div class="card"><div class="k"><b>4개 언어</b><span>Java, Go, Python, TypeScript</span></div><div class="k"><b>9개</b><span>나눠 띄운 컨테이너</span></div></div>
 </div></div><figcaption>그림 4. 저장소와 학습 로그에서 센 숫자입니다.</figcaption></figure>
 <figure><div class="fig"><p class="ft">기획에서 최종 채점까지의 순서입니다</p>

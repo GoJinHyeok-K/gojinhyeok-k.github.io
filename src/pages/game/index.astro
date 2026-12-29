@@ -5,6 +5,7 @@ import { getPosts } from '../../lib/posts';
 
 const posts = await getPosts('game');
 const stack = [
+  ['지시하고 고친 과정', '/posts/game-02-combat/#vibe'],
   ['원소 합성', '/posts/game-01-atom/#atom'],
   ['합성 장면', '/posts/game-01-atom/#scene'],
   ['콤보', '/posts/game-02-combat/#combo'],
@@ -14,11 +15,11 @@ const stack = [
   ['두 배 확률', '/posts/game-03-capsule/#double'],
 ];
 ---
-<Base series="game" title="클로드의 성능을 시험해 볼 겸 시작한 3D 액션 게임" description="아이디어가 넘쳐서 재미 삼아 만드는 게임의 설계 기록입니다." og={posts.at(-1)?.data.og}>
+<Base series="game" title="클로드의 성능을 시험해 볼 겸 시작한 3D 액션 게임" description="코드는 AI에게 맡기고, 기획하고 직접 해 보며 고친 바이브 코딩 게임의 기록입니다." og={posts.at(-1)?.data.og}>
   <main id="main">
     <section class="intro wrap">
       <h1>클로드의 성능을<br />시험해 볼 겸 시작한<br />3D 액션 게임</h1>
-      <p><b class="subt">아이디어가 넘쳐서 재미 삼아 만드는 게임</b>기획과 시나리오는 제가, 개발은 클로드가 맡습니다. 무엇을 정했고 왜 고쳤는지 글로 남깁니다.</p>
+      <p><b class="subt">아이디어가 넘쳐서 재미 삼아 만드는 게임</b>수익화 프로젝트와 달리 게임은 AI 에이전트가 전면 개발합니다. 저는 기획하고 지시하고, 직접 해 보며 고칠 곳을 짚어 돕습니다. 바이브 코딩으로 어디까지 만들 수 있는지 시험한 기록입니다.</p>
     </section>
 
     <section class="wrap" id="posts"><PostList posts={posts} /></section>
@@ -31,7 +32,7 @@ const stack = [
           <article>
             <h3>3D 액션 게임</h3>
             <p class="state">설계 단계, 이름은 아직 정하지 않음</p>
-            <p>몬스터에게서 원소를 모아 능력을 합성하고, 망치로 콤보를 이어 가는 3인칭 게임입니다. 기획과 시나리오는 제가, 개발은 AI 클로드가 Godot 4.8로 맡습니다.</p>
+            <p>몬스터에게서 원소를 모아 능력을 합성하고, 망치로 콤보를 이어 가는 3인칭 게임입니다. 코드는 AI 에이전트가 Godot 4.8로 쓰고, 저는 시험판을 해 보며 고칠 것을 찾아 다시 지시합니다.</p>
             <ul class="tags" aria-label="게임에서 설계한 것">{stack.map(([name, to]) => <li><a href={to}>{name}</a></li>)}</ul>
             <a class="more" href="/posts/game-01-atom/">첫 글부터 읽기</a>
           </article>
